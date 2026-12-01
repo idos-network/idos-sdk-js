@@ -27,14 +27,14 @@ pnpm --filter @idos-network/credentials generate:schemas
 
 Generated contexts are loaded by URL in issued credentials. GitHub Pages publishes
 every file in `assets` under `https://idos-network.github.io/idos-sdk-js/credentials/`,
-and `https://vocab.idos.network/credentials/<file>` serves the same file. KYC v4,
+and `https://ns.idos.network/credentials/<file>` serves the same file. KYC v4,
 EDD v2 and later versions name all their idOS contexts, envelopes included, under
 the idOS URL, so the files can move to another host without changing any credential.
 Older versions keep the GitHub Pages URLs they were issued with:
 
 ```text
-KYC v4: https://vocab.idos.network/credentials/idos-credentials-v2.json
-        https://vocab.idos.network/credentials/idos-credential-subject-v4.json
+KYC v4: https://ns.idos.network/credentials/idos-credentials-v2.json
+        https://ns.idos.network/credentials/idos-credential-subject-v4.json
 KYC v3: https://idos-network.github.io/idos-sdk-js/credentials/idos-credentials-v2.json
         https://idos-network.github.io/idos-sdk-js/credentials/idos-credential-subject-v3.json
 ```
@@ -63,7 +63,7 @@ compatibility requirements. Use the latest version when creating new credentials
 
 KYC v4 and EDD v2 carry the same fields as KYC v3 and EDD v1. Their subject
 contexts give every field an explicit, stable IRI in the
-`https://vocab.idos.network/credentials#` namespace. Issue new credentials as KYC v4 or
+`https://ns.idos.network/credentials#` namespace. Issue new credentials as KYC v4 or
 EDD v2. `VerifiableCredentialKycV4` extends `VerifiableCredentialKycV3`, so
 code written against v3 accepts it. Code that treats the versions differently must
 check `VerifiableCredentialKycV4` first, since a v4 credential is also an instance of v3.

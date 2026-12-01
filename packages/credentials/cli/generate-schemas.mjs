@@ -100,7 +100,7 @@ function contextTypeOf(cls, property, dateType) {
  * `<IDOS_VOCAB><field>`. This IRI ends up in signed credentials, so never change it. It does
  * not have to resolve.
  */
-const IDOS_VOCAB = "https://vocab.idos.network/credentials#";
+const IDOS_VOCAB = "https://ns.idos.network/credentials#";
 
 /** The vocabulary itself: the IRI its terms are defined by, and the document that lists them. */
 const IDOS_VOCAB_ONTOLOGY = IDOS_VOCAB.slice(0, -1);

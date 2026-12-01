@@ -28,7 +28,7 @@ export const BASE_PUBLIC_URL = "https://idos-network.github.io/idos-sdk-js/crede
  * `<IDOS_PUBLIC_URL><file>` as `<BASE_PUBLIC_URL><file>` (today a redirect, set up in the infra
  * repository), so the files can move to another host without changing any credential.
  */
-export const IDOS_PUBLIC_URL = "https://vocab.idos.network/credentials/";
+export const IDOS_PUBLIC_URL = "https://ns.idos.network/credentials/";
 
 export const CONTEXT_IDOS_CREDENTIAL_V1: string = `${BASE_PUBLIC_URL}idos-credentials-v1.json`;
 export const CONTEXT_IDOS_CREDENTIAL_V2: string = `${BASE_PUBLIC_URL}idos-credentials-v2.json`;

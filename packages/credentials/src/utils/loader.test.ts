@@ -19,7 +19,7 @@ const idosContextUrls = Object.entries(loader)
 describe("document loader", () => {
   it("keeps the public URLs", () => {
     expect(BASE_PUBLIC_URL).toBe("https://idos-network.github.io/idos-sdk-js/credentials/");
-    expect(IDOS_PUBLIC_URL).toBe("https://vocab.idos.network/credentials/");
+    expect(IDOS_PUBLIC_URL).toBe("https://ns.idos.network/credentials/");
   });
 
   it("names every idOS context under one of the public URLs", () => {

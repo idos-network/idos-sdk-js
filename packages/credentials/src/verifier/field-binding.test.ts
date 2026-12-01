@@ -23,7 +23,7 @@ import { BASE_PUBLIC_URL, IDOS_PUBLIC_URL } from "../utils/loader";
 
 const ISSUER = "https://vc-issuers.cool.id/idos";
 const CRED_ID = `${ISSUER}/credentials/z6MkszZtxCmA2Ce4vUV132PCuLQmwnaDD5mw2L23fGNnsiX3`;
-const IDOS_VOCAB = "https://vocab.idos.network/credentials#";
+const IDOS_VOCAB = "https://ns.idos.network/credentials#";
 
 type Context = { "@context": Record<string, unknown> };
 
