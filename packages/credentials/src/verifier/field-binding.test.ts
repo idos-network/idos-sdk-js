@@ -13,6 +13,7 @@ import {
   VerifiableCredentialKycV3,
   VerifiableCredentialKycV4,
 } from "../schemas";
+import { BASE_PUBLIC_URL, IDOS_PUBLIC_URL } from "../utils/loader";
 
 /*
  * KYC v4 and EDD v2 give every field an explicit IRI in the idOS vocabulary, so the proof binds
@@ -175,6 +176,20 @@ describe("field binding", () => {
 });
 
 describe("context URLs", () => {
+  it.each([
+    ["KYC v4", (key: Ed25519VerificationKey2020) => issueKyc(VerifiableCredentialKycV4, key)],
+    ["EDD v2", (key: Ed25519VerificationKey2020) => issueEdd(VerifiableCredentialEddV2, key)],
+  ])("%s names its idOS contexts under the idOS URL only", async (_name, issue) => {
+    const credential = await issue(await generateKey());
+    const urls = [
+      ...(credential["@context"] as string[]),
+      ...(subjectOf(credential)["@context"] as string[]),
+    ];
+
+    expect(urls.filter((url) => url.startsWith(BASE_PUBLIC_URL))).toEqual([]);
+    expect(urls.filter((url) => url.startsWith(IDOS_PUBLIC_URL))).toHaveLength(2);
+  });
+
   it("rejects a KYC v4 credential whose subject context was replaced by an embedded copy", async () => {
     const key = await generateKey();
     const credential = await issueKyc(VerifiableCredentialKycV4, key);

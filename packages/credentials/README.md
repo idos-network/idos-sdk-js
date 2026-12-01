@@ -25,12 +25,22 @@ which builds the package first because it reflects over `dist`:
 pnpm --filter @idos-network/credentials generate:schemas
 ```
 
-Generated contexts are loaded by URL in issued credentials, for example:
+Generated contexts are loaded by URL in issued credentials. GitHub Pages publishes
+every file in `assets` under `https://idos-network.github.io/idos-sdk-js/credentials/`,
+and `https://vocab.idos.network/credentials/<file>` serves the same file. KYC v4,
+EDD v2 and later versions name all their idOS contexts, envelopes included, under
+the idOS URL, so the files can move to another host without changing any credential.
+Older versions keep the GitHub Pages URLs they were issued with:
 
 ```text
-https://idos-network.github.io/idos-sdk-js/credentials/idos-credentials-v2.json
-https://idos-network.github.io/idos-sdk-js/credentials/idos-credential-subject-v3.json
+KYC v4: https://vocab.idos.network/credentials/idos-credentials-v2.json
+        https://vocab.idos.network/credentials/idos-credential-subject-v4.json
+KYC v3: https://idos-network.github.io/idos-sdk-js/credentials/idos-credentials-v2.json
+        https://idos-network.github.io/idos-sdk-js/credentials/idos-credential-subject-v3.json
 ```
+
+Verifying with this package never fetches a context: the document loader in
+`src/utils/loader.ts` maps each URL to its file in `assets`.
 
 ## Naming and versioning
 

@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 import published from "./published-contexts.json";
 
 /*
- * Every context in `assets/` is published as is by `.github/workflows/static.yml`, and issued
- * credentials name it by URL, so a verifier that fetches it has to get the same definitions the
- * proof was made with. `published-contexts.json` records every published context and vocabulary
+ * Every context in `assets/` is published as is by `.github/workflows/static.yml` (and served
+ * under the idOS URL too, see `src/utils/loader.ts`), and issued credentials name it by URL, so a
+ * verifier that fetches it has to get the same definitions the proof was made with. `published-contexts.json` records every published context and vocabulary
  * term, and the files must match it exactly.
  *
  * The record is append-only. A new term in a per-field-IRI context (KYC v4, EDD v2) is added to
