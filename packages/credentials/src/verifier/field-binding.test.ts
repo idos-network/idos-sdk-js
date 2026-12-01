@@ -225,6 +225,9 @@ describe("context URLs", () => {
     ["an embedded context in a list", { "@context": ["https://a.example/c.json", {}] }],
     ["a nested embedded context", { credentialSubject: { "@context": [{ "@import": "x" }] } }],
     ["one inside an array value", { items: [{ "@context": {} }] }],
+    ["a relative URL", { "@context": "context.json" }],
+    ["a relative URL in a list", { "@context": ["https://a.example/c.json", "/c.json"] }],
+    ["a context reset", { "@context": null }],
   ])("rejects %s", (_name, document) => {
     expect(hasOnlyContextUrls(document)).toBe(false);
   });

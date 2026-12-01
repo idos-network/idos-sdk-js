@@ -269,9 +269,9 @@ the lenient half — the credential's own W3C fields (`proof`, `issuanceDate`,
 
 `verifyCredential` checks a credential against a list of trusted issuers. It
 returns as soon as one issuer verifies the credential successfully. A credential
-whose `@context` is not made only of URLs is reported as not verified: the proof
-covers the RDF graph, and an embedded context could map the JSON fields onto that
-graph differently.
+whose `@context` is not made only of absolute URLs is reported as not verified:
+the proof covers the RDF graph, and an embedded context could map the JSON fields
+onto that graph differently.
 
 A verified credential is not yet safe to read. Always read it through
 `parseCredential()` (next section), which checks the subject context and the
