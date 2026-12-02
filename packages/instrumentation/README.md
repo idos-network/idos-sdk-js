@@ -19,9 +19,9 @@ ordinary mutable objects. So patching needs no module loader hook: import the
 idOS module and hand its namespace over, once per package you use.
 
 ```ts
+import { IdosInstrumentation } from "@idos-network/instrumentation";
 import * as issuer from "@idos-network/issuer";
 import * as kwil from "@idos-network/kwil-infra";
-import { IdosInstrumentation } from "@idos-network/instrumentation";
 
 const instrumentation = new IdosInstrumentation();
 instrumentation.setTracerProvider(provider); // omit to use the global provider
@@ -45,10 +45,10 @@ idOS packages are ESM-only, so that needs Node's loader hook — and two separat
 things have to happen before the app imports any idOS package:
 
 ```ts
+import { IdosInstrumentation } from "@idos-network/instrumentation";
+import { registerInstrumentations } from "@opentelemetry/instrumentation";
 // telemetry.mjs
 import { register } from "node:module";
-import { registerInstrumentations } from "@opentelemetry/instrumentation";
-import { IdosInstrumentation } from "@idos-network/instrumentation";
 
 register("@opentelemetry/instrumentation/hook.mjs", import.meta.url); // installs the loader
 registerInstrumentations({ instrumentations: [new IdosInstrumentation()] }); // says what to patch

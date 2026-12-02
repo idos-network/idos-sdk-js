@@ -59,8 +59,8 @@ class XrplCredentialsCreate {
 #### Example
 
 ```js
-import { Wallet } from "xrpl";
 import { XrplCredentialsCreate } from "@idos-network/kwil-infra/xrpl-credentials";
+import { Wallet } from "xrpl";
 
 const wallet = Wallet.fromSeed("s...");
 const xrplService = await XrplCredentialsCreate.init("wss://s.devnet.rippletest.net:51233", wallet);
@@ -135,11 +135,11 @@ export function CopyCredentialAcceptPayload(
 #### Example
 
 ```js
-import { Xumm } from "xumm";
 import {
   OriginalCredentialAcceptPayload,
   CopyCredentialAcceptPayload,
 } from "@idos-network/kwil-infra/xrpl-credentials";
+import { Xumm } from "xumm";
 
 const xumm = new Xumm("Xaman API Key");
 await xumm.authorize();
