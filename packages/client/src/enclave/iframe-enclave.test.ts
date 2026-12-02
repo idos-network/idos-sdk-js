@@ -24,6 +24,32 @@ describe("IframeEnclave", () => {
     expect(postMessage).not.toHaveBeenCalled();
   });
 
+  it("rejects forgetParentOrigin when the iframe never answers", async () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = '<div id="enclave"></div>';
+    const enclave = new IframeEnclave({
+      container: "#enclave",
+      url: "https://enclave.example",
+    });
+    const iframe = (enclave as unknown as { iframe: HTMLIFrameElement }).iframe;
+    Object.defineProperty(iframe, "contentWindow", { value: { postMessage: vi.fn() } });
+
+    const result = expect(enclave.forgetParentOrigin()).rejects.toThrow(/did not answer/);
+    await vi.advanceTimersByTimeAsync(10_000);
+    await result;
+    vi.useRealTimers();
+  });
+
+  it("rejects forgetParentOrigin when the iframe is detached", async () => {
+    document.body.innerHTML = '<div id="enclave"></div>';
+    const enclave = new IframeEnclave({
+      container: "#enclave",
+      url: "https://enclave.example",
+    });
+
+    await expect(enclave.forgetParentOrigin()).rejects.toThrow(TypeError);
+  });
+
   it("asks the iframe to forget this origin", async () => {
     document.body.innerHTML = '<div id="enclave"></div>';
     const enclave = new IframeEnclave({
