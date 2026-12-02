@@ -1,5 +1,16 @@
 # @idos-network/mm-operator
 
+## 0.2.4
+
+### Patch Changes
+
+- Updated dependencies [14edd01]
+- Updated dependencies [aa1a75a]
+- Updated dependencies [aa1a75a]
+  - @idos-network/credentials@4.3.0
+  - @idos-network/utils@3.3.1
+  - @idos-network/kwil-infra@5.1.1
+
 ## 0.2.3
 
 ### Patch Changes
