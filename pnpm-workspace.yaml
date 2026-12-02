@@ -114,6 +114,8 @@ catalogs:
     "xumm": "^1.8.0"
 
 minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - vite@8.4.1
 onlyBuiltDependencies:
   - "@prisma/engines"
   - tiny-secp256k1
