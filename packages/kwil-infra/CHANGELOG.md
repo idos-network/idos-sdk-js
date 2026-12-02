@@ -1,5 +1,15 @@
 # @idos-network/kwil-infra
 
+## 5.1.1
+
+### Patch Changes
+
+- Updated dependencies [aa1a75a]
+- Updated dependencies [7068f4a]
+- Updated dependencies [aa1a75a]
+  - @idos-network/utils@3.3.1
+  - @idos-network/kwil-js@0.2.3
+
 ## 5.1.0
 
 ### Minor Changes

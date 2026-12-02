@@ -1,5 +1,15 @@
 # idos-enclave
 
+## 0.4.11
+
+### Patch Changes
+
+- aa1a75a: Raise dependencies
+- Updated dependencies [aa1a75a]
+- Updated dependencies [aa1a75a]
+  - @idos-network/enclave@3.0.6
+  - @idos-network/utils@3.3.1
+
 ## 0.4.10
 
 ### Patch Changes

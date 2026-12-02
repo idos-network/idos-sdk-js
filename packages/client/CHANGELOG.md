@@ -1,5 +1,20 @@
 # @idos-network/client
 
+## 5.0.3
+
+### Patch Changes
+
+- f08aeb5: Fix logout with the iframe enclave. `IframeEnclave.reset` throws, so logout never finished. Logout now calls the new `IframeEnclave.forgetParentOrigin`, which asks the enclave to forget the calling origin: it drops that origin's grant, so the next key use asks the user again, and leaves the stored profile that other sites share in place.
+- Updated dependencies [14edd01]
+- Updated dependencies [aa1a75a]
+- Updated dependencies [7068f4a]
+- Updated dependencies [aa1a75a]
+  - @idos-network/credentials@4.3.0
+  - @idos-network/enclave@3.0.6
+  - @idos-network/utils@3.3.1
+  - @idos-network/kwil-js@0.2.3
+  - @idos-network/kwil-infra@5.1.1
+
 ## 5.0.2
 
 ### Patch Changes
