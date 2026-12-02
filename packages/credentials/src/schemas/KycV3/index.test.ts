@@ -197,9 +197,25 @@ describe("KycV3 validity", () => {
     ).not.toThrow();
   });
 
-  it("requires a nationality unless stateless or holding a second one", () => {
+  it("accepts a missing nationality but rejects a non-ISO one", () => {
     expect(() =>
       new KycV3().addSection("person", { firstName: "John", dateOfBirth: new Date("1990-01-01") }),
+    ).not.toThrow();
+
+    expect(() =>
+      new KycV3().addSection("person", {
+        firstName: "John",
+        nationality: undefined,
+        dateOfBirth: new Date("1990-01-01"),
+      }),
+    ).not.toThrow();
+
+    expect(() =>
+      new KycV3().addSection("person", {
+        firstName: "John",
+        nationality: "XXX",
+        dateOfBirth: new Date("1990-01-01"),
+      }),
     ).toThrow(/nationality/);
 
     expect(() =>
