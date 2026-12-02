@@ -135,15 +135,9 @@ overrides:
   # LRU-cache includes now forced dependency to node:diagnostic internal library
   "path-scurry>lru-cache": "11.5.4"
 
-  # Overrides for security-updates (floors match top-level / catalog pins)
-  # Security: react-router SSR route-manifest DoS and turbo-stream prototype pollution (fixed in 8.5.1).
-  "ip-address": ">= 10.7.4"
-  # Security: undici DoS and TLS bypass (GHSA-rfgv-xxqx-mfg5, GHSA-w293-vg96-wgc3)
-  # Pin the major. An open range lets pnpm reuse a vulnerable release already in the lockfile.
-  # Security: header stripping bypass (GHSA-8r9p-f939-6h3c, GHSA-q3jh-wrc6-jgq8) and
-  # cross-realm sensitiveHeaders discarded (GHSA-mrwp-f3q8-3g9p)
   # Security overrides. Each one blocks a dependent whose declared range still
   # resolves to a vulnerable release. Drop an entry once that dependent moves on.
+  "ip-address": ">= 10.7.4"
   lodash: ">= 4.18.0"
   mysql2: ">= 3.22.0"
   protobufjs: ">=7.5.5"
@@ -152,9 +146,6 @@ overrides:
   # Security: toml DoS in parse() (GHSA-4qx8-w7c3-pj3p, GHSA-9j65-hcg3-gc64, GHSA-9qmh-m7c6-f92p).
   # Pin the patch. An open range lets pnpm reuse 5.0.0 already in the lockfile.
   toml: "5.0.1"
-  # Security: DOMPurify template and IN_PLACE bypass (GHSA-cg2g-xh64-v4q7, GHSA-mrv2-3pqr-j5jr).
-  # Security: launch-editor Windows path check bypass (GHSA-587h-7wmj-h5pm).
-  # Pin the patch. An open range lets pnpm reuse a vulnerable release already in the lockfile.
   # Security: ws memory exhaustion through automatic pong replies (GHSA-37g9-w4hg-h9qr, fixed in 8.23.0).
   ws: ">= 8.23.0"
   # Security: decode-uri-component quadratic DoS (GHSA-qr28-fpjm-wq7f). query-string@7 (WalletConnect,
@@ -173,20 +164,13 @@ overrides:
   bs58: "6.0.0"
 
   # Security: Zod accumulates one issue per element of an unconstrained array (GHSA-mrhx-c7xc-m3w5).
-  # Fixed in 4.6.6. An open range lets pnpm reuse 4.5.4 already in the lockfile.
   # Zod 3 has no patched release. Only the packages that depend on it are moved:
   # @reown/appkit-wallet (z.object/string/email/record) and prisma-field-encryption (zod.z.object/array/readonly).
   "@reown/appkit-wallet>zod": "4.6.7"
   "prisma-field-encryption>zod": "4.6.7"
 
-  # Security: body-parser keeps reading after a compressed body (GHSA-27r3-jxmh-p828).
-  # Pin the patch. An open range lets pnpm reuse 2.3.0 already in the lockfile.
-
   # Security: nanoid infinite loop (GHSA-28wg-ghj8-5hjv, GHSA-2v37-7h3g-55p8)
   "nanoid@3": "3.3.20"
-
-  # Security: cross-spawn command injection on Windows through batch files (fixed in 7.1.0).
-  # Pin the patch within the major: 8.x needs Node >= 22.13. An open range lets pnpm reuse 7.0.6.
 
   # Security: deepmerge-ts stack exhaustion on recursive graphs (GHSA-ggr8-5vv4-36mx)
   # Prisma still pins 7.1.5; no 7.x patch exists (fix is >=8.0.0).
