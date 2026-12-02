@@ -222,6 +222,15 @@ export class Enclave extends LocalEnclave<LocalEnclaveOptions> {
     await this.store.set(ENCLAVE_AUTHORIZED_ORIGINS_KEY, JSON.stringify(origins));
   }
 
+  /**
+   * Soft logout: drop only this origin's grant, so the next key use asks the user again.
+   * The stored profile stays; `reset` is the hard wipe.
+   */
+  async forgetParentOrigin(): Promise<void> {
+    const { [this.parentOrigin]: _, ...origins } = await this.authorizedOrigins();
+    await this.store.set(ENCLAVE_AUTHORIZED_ORIGINS_KEY, JSON.stringify(origins));
+  }
+
   private listenToRequests() {
     window.addEventListener("message", async (event) => {
       if (event.origin !== this.parentOrigin || event.ports.length === 0) {
@@ -232,7 +241,8 @@ export class Enclave extends LocalEnclave<LocalEnclaveOptions> {
         const { method, data } = event.data;
 
         // Whitelisted methods. `reset` is omitted: it deletes every idOS-* key
-        // with no origin check. A user switch replaces the stored profile once the new user unlocks.
+        // with no origin check; parent logout uses `forgetParentOrigin` instead.
+        // A user switch replaces the stored profile once the new user unlocks.
         const allowedMethods: (keyof this)[] = [
           "load",
           "reconfigure",
@@ -243,6 +253,7 @@ export class Enclave extends LocalEnclave<LocalEnclaveOptions> {
           "signTypedDataResponse",
           "backupUserEncryptionProfile",
           "filterCredentials",
+          "forgetParentOrigin",
           "addAddressMessageToSign",
           "removeAddressMessageToSign",
           "addAddressToMpcSecret",
