@@ -179,7 +179,8 @@ overrides:
   # Pin the patch. An open range lets pnpm reuse a vulnerable release already in the lockfile.
   vite: "8.2.4"
   "launch-editor": "2.14.2"
-  ws: ">= 8.21.0"
+  # Security: ws memory exhaustion through automatic pong replies (GHSA-37g9-w4hg-h9qr, fixed in 8.23.0).
+  ws: ">= 8.23.0"
   # Security: decode-uri-component quadratic DoS (GHSA-qr28-fpjm-wq7f). query-string@7 (WalletConnect,
   # Meteor) asks for ^0.2.2, which has no fix. Pin the patch for the same reason as toml above.
   "decode-uri-component": "0.5.1"
