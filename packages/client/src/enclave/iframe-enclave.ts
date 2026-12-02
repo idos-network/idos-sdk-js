@@ -20,9 +20,6 @@ export interface IframeEnclaveOptions extends EnclaveOptions {
   throwOnUserCancelUnlock?: boolean;
 }
 
-// Logout must not wait forever on an iframe that is gone or hung: it holds the session turn.
-const FORGET_PARENT_ORIGIN_TIMEOUT_MS = 10_000;
-
 export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
   private container: string;
   private iframe: HTMLIFrameElement;
@@ -70,7 +67,7 @@ export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
    * Storage is shared with other sites, so the iframe never wipes it for an embedding page.
    */
   async forgetParentOrigin(): Promise<void> {
-    await this.send("forgetParentOrigin", [], FORGET_PARENT_ORIGIN_TIMEOUT_MS);
+    await this.requestToEnclave("forgetParentOrigin");
   }
 
   /** @override parent method to call iframe */
@@ -251,46 +248,24 @@ export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
     method: TMethod,
     ...args: BaseProviderMethodArgs[TMethod]
   ): Promise<BaseProviderMethodReturn[TMethod]> {
-    return this.send(method, args);
-  }
-
-  // No timeout by default: unlock and confirm wait on the user.
-  private send<TMethod extends keyof BaseProviderMethodArgs>(
-    method: TMethod,
-    args: BaseProviderMethodArgs[TMethod],
-    timeoutMs?: number,
-  ): Promise<BaseProviderMethodReturn[TMethod]> {
     return new Promise((resolve, reject) => {
       const { port1, port2 } = new MessageChannel();
-      // Closing the port drops a reply that arrives after the request already failed.
-      const fail = (error: unknown): void => {
-        clearTimeout(timer);
-        port1.close();
-        reject(error);
-      };
-      const timer =
-        timeoutMs === undefined
-          ? undefined
-          : setTimeout(
-              () => fail(new Error(`Enclave did not answer "${method}" in ${timeoutMs}ms`)),
-              timeoutMs,
-            );
 
       port1.onmessage = ({ data }) => {
-        if (data.error) return fail(data.error);
-        clearTimeout(timer);
         port1.close();
-        resolve(data.result);
+        // oxlint-disable-next-line no-unused-expressions
+        data.error ? reject(data.error) : resolve(data.result);
       };
 
-      try {
-        // oxlint-disable-next-line typescript/no-non-null-assertion -- A detached iframe rejects below.
-        this.iframe.contentWindow!.postMessage({ method, data: args }, this.hostUrl.origin, [
-          port2,
-        ]);
-      } catch (error) {
-        fail(error);
-      }
+      // oxlint-disable-next-line typescript/no-non-null-assertion -- Make the explosion visible.
+      this.iframe.contentWindow!.postMessage(
+        {
+          method,
+          data: args,
+        },
+        this.hostUrl.origin,
+        [port2],
+      );
     });
   }
 
