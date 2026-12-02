@@ -10,6 +10,7 @@ import { MemoryStore } from "@idos-network/utils/store";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  IframeEnclave,
   idOSClientConfiguration,
   idOSClientIdle,
   idOSClientLoggedIn,
@@ -82,6 +83,28 @@ describe("logout", () => {
     await withSigner.logOut();
 
     expect(reset).toHaveBeenCalledOnce();
+  });
+
+  it("forgets the origin instead of resetting an iframe enclave on logout", async () => {
+    const idle = idleClient();
+    const forgetParentOrigin = vi.fn(async () => {});
+    const reset = vi.fn(async () => {});
+    const iframeEnclave = Object.assign(Object.create(IframeEnclave.prototype), {
+      setSigner: () => {},
+      forgetParentOrigin,
+      reset,
+    });
+    const withSigner = await new idOSClientIdle(
+      idle.store,
+      idle.kwilClient,
+      iframeEnclave,
+      idle.blobGateway,
+    ).withUserSigner(ed25519Signer(3) as never);
+
+    await withSigner.logOut();
+
+    expect(forgetParentOrigin).toHaveBeenCalledOnce();
+    expect(reset).not.toHaveBeenCalled();
   });
 
   it("never sends a UKYC storage token from a user session", async () => {

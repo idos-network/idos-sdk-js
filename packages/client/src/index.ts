@@ -302,7 +302,9 @@ function finishLogOut(
     }
 
     if (resetPending.has(raw)) {
-      await enclaveProvider.reset();
+      // The iframe enclave shares storage with other sites, so it only forgets this origin.
+      if (enclaveProvider instanceof IframeEnclave) await enclaveProvider.forgetParentOrigin();
+      else await enclaveProvider.reset();
       resetPending.delete(raw);
     }
 
