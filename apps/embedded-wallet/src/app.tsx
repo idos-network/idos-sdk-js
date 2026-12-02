@@ -4,7 +4,6 @@ import { useEffect } from "react";
 
 import { readAddWalletRequest } from "./add-wallet-request";
 import { EVMConnector } from "./components/evm";
-import { FaceSignConnector } from "./components/facesign";
 import { NearConnector } from "./components/near";
 import { StellarConnector } from "./components/stellar";
 import { XRPLConnector } from "./components/xrp";
@@ -36,7 +35,6 @@ function WalletConnector() {
 
   return (
     <>
-      {showWallet("FaceSign") && <FaceSignConnector />}
       {showWallet("EVM") && <EVMConnector />}
       {showWallet("NEAR") && <NearConnector />}
       {showWallet("XRPL") && <XRPLConnector />}
