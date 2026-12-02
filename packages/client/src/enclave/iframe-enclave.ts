@@ -63,8 +63,8 @@ export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
   }
 
   /**
-   * Logs this page out of the enclave: the iframe drops its cached key and this origin's grant.
-   * Storage is shared with other sites, so the iframe never wipes it for an embedding page.
+   * Logs this page out of the enclave: the iframe drops this origin's grant, so the next key use
+   * asks the user again. The stored profile stays, because other sites share it.
    */
   async forgetParentOrigin(): Promise<void> {
     await this.requestToEnclave("forgetParentOrigin");

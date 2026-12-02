@@ -232,9 +232,11 @@ export class Enclave extends LocalEnclave<LocalEnclaveOptions> {
     await this.store.set(ENCLAVE_AUTHORIZED_ORIGINS_KEY, JSON.stringify(origins));
   }
 
-  /** Parent logout: drop the cached key and this origin's grant, keep storage other sites share. */
+  /**
+   * Soft logout: drop only this origin's grant, so the next key use asks the user again.
+   * The stored profile stays; `reset` is the hard wipe.
+   */
   async forgetParentOrigin(): Promise<void> {
-    this.storedEncryptionProfile = undefined;
     const { [this.parentOrigin]: _, ...origins } = await this.authorizedOrigins();
     await this.store.set(ENCLAVE_AUTHORIZED_ORIGINS_KEY, JSON.stringify(origins));
   }
