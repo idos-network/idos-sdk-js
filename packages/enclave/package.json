@@ -48,8 +48,7 @@
     "@idos-network/utils": "workspace:*",
     "scrypt-js": "^3.0.1",
     "tiny-invariant": "catalog:core",
-    "tweetnacl": "catalog:core",
-    "zod": "catalog:core"
+    "tweetnacl": "catalog:core"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.0",

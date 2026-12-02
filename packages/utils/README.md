@@ -18,8 +18,8 @@ pnpm build
 Helpers for key derivation and NaCl box encryption used by idOS.
 
 ```ts
-import nacl from "tweetnacl";
 import { decrypt, encrypt, keyDerivation } from "@idos-network/utils/encryption";
+import nacl from "tweetnacl";
 
 const sender = nacl.box.keyPair();
 const receiver = nacl.box.keyPair();
@@ -39,8 +39,8 @@ const decrypted = await decrypt(content, receiver, encryptorPublicKey);
 Storage abstractions with optional expiration handling and codec piping.
 
 ```ts
-import { LocalStorageStore } from "@idos-network/utils/store";
 import { base64Codec } from "@idos-network/utils/codecs";
+import { LocalStorageStore } from "@idos-network/utils/store";
 
 const store = new LocalStorageStore().pipeCodec(base64Codec);
 await store.set("secret", new Uint8Array([1, 2, 3]));
@@ -54,8 +54,8 @@ await store.setRememberDuration(7); // days
 NaCl box helpers and a convenience wrapper for nonce-prefixed ciphertext.
 
 ```ts
-import nacl from "tweetnacl";
 import { encryptContent, NoncedBox } from "@idos-network/utils/cryptography";
+import nacl from "tweetnacl";
 
 const sender = nacl.box.keyPair();
 const recipient = nacl.box.keyPair();

@@ -81,8 +81,9 @@ change, and a new context file gets its own entry. Contexts whose terms map to
 datatypes (KYC v1–v3, EDD v1, the envelopes) are closed: don't add terms to them.
 
 ```typescript
-import { VerifiableCredentialKycV4 } from "@idos-network/credentials/schemas";
 import type { VerifiableCredential } from "@idos-network/credentials/types";
+
+import { VerifiableCredentialKycV4 } from "@idos-network/credentials/schemas";
 ```
 
 ## Verifiable credentials
@@ -172,8 +173,9 @@ envelope: they are derived from the subject data during `serializeSubject()` /
 exists; otherwise it remains absent.
 
 ```typescript
-import { VerifiableCredentialKycV4 } from "@idos-network/credentials/schemas";
 import type { AvailableIssuerType, VerifiableCredential } from "@idos-network/credentials/types";
+
+import { VerifiableCredentialKycV4 } from "@idos-network/credentials/schemas";
 
 const id = "z6MkszZtxCmA2Ce4vUV132PCuLQmwnaDD5mw2L23fGNnsiX3";
 
@@ -313,9 +315,9 @@ only parse once it reports verified. Use both: verifying alone doesn't check whi
 context the JSON fields were read with, and parsing alone doesn't check the proof.
 
 ```typescript
-import { verifyCredential } from "@idos-network/credentials/verifier";
 import { parseCredential } from "@idos-network/credentials/parser";
 import { VerifiableCredentialKycV3 } from "@idos-network/credentials/schemas";
+import { verifyCredential } from "@idos-network/credentials/verifier";
 
 const [verified] = await verifyCredential(credential, allowedIssuers);
 if (!verified) throw new Error("Credential is not verified");

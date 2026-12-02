@@ -73,7 +73,6 @@
     "borsh": "catalog:utils",
     "bs58": "catalog:utils",
     "ipfs-unixfs-importer": "catalog:utils",
-    "tiny-invariant": "catalog:core",
     "tweetnacl": "catalog:core"
   },
   "devDependencies": {
