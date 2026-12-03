@@ -1,5 +1,11 @@
 # data-dashboard
 
+## 1.4.15
+
+### Patch Changes
+
+- 55d991a: Upgrade dependencies
+
 ## 1.4.14
 
 ### Patch Changes
