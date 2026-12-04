@@ -1,5 +1,3 @@
-import type { Claims } from "../../utils";
-
 import {
   CONTEXT_IDOS_CREDENTIAL_V2_IDOS_HOST,
   CONTEXT_IDOS_CREDENTIAL_V4_SUBJECT,
@@ -18,12 +16,5 @@ export class KycV4 extends KycV3<Subject> {
 
   constructor() {
     super(Subject);
-  }
-
-  override claims(): Claims {
-    const claims = super.claims();
-    // A TIN without a source predates the field and counts as self-attested, as in v3.
-    if (claims.tin) claims.tin = this.subject.person?.taxIdSource ?? "MANUAL";
-    return claims;
   }
 }

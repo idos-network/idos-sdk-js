@@ -113,8 +113,6 @@ export class KycV3<TSubject extends Subject = Subject> extends VerifiableCredent
     if (person && idDocument) claims.identity = "VERIFIED";
     if (biometric) claims.liveness = biometric.source;
     if (residentialAddress) claims.address = residentialAddress.source;
-    // KYC v3 has no field for where the TIN came from, so it counts as self-attested.
-    if (person?.taxIdNumber && person.taxIdIssuingCountry) claims.tin = "MANUAL";
     // A contact without a source predates the field and counts as verified, as in level().
     if (contact?.email) claims.email = contact.emailSource ?? "VERIFIED";
     if (contact?.phoneNumber) claims.phoneNumber = contact.phoneNumberSource ?? "VERIFIED";
