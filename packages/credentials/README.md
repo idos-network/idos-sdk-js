@@ -61,7 +61,8 @@ time. The package exports explicit versioned classes from
 Use explicit versioned classes when reading stored credentials with long-lived
 compatibility requirements. Use the latest version when creating new credentials.
 
-KYC v4 and EDD v2 carry the same fields as KYC v3 and EDD v1. Their subject
+KYC v4 and EDD v2 carry the same fields as KYC v3 and EDD v1, plus KYC v4's
+`person.taxIdSource` (`"MANUAL"` or `"DATABASE"`). Their subject
 contexts give every field an explicit, stable IRI in the
 `https://ns.idos.network/credentials#` namespace. Issue new credentials as KYC v4 or
 EDD v2. `VerifiableCredentialKycV4` extends `VerifiableCredentialKycV3`, so
@@ -387,8 +388,11 @@ const kycLevel = kycCredential.kycLevel();
 ## Match claims
 
 KYC v3 public notes carry `claims`: what the credential claims and how each claim was
-obtained. The keys are `identity`, `address` and the level addons (`liveness`, `email`,
-`phoneNumber`, `edd`, `sow`, `screening`, `onboarding`). The values are the sources:
+obtained. The keys are `identity`, `address`, `tin` and the level addons (`liveness`, `email`,
+`phoneNumber`, `edd`, `sow`, `screening`, `onboarding`). `tin` is claimed only when the person
+has both `taxIdNumber` and `taxIdIssuingCountry`; its source is `person.taxIdSource`
+(`"MANUAL"` or `"DATABASE"`) in KYC v4, and always `"MANUAL"` in KYC v3, which has no such
+field. The other values are the sources:
 `residentialAddress.source` for `address`, `"MANUAL"` or `"VERIFIED"` for `email`,
 `phoneNumber`, `edd` and `sow`, `screening.source` (`"DB"`) for `screening`, `"MANUAL"` for
 `onboarding` (a questionnaire the person fills in), `biometric.source` (`"LIVENESS"` or

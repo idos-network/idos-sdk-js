@@ -112,8 +112,10 @@ describe("per-field IRI contexts", () => {
   it("KYC v4 keeps the v3 fields, with timestamps for dates", () => {
     const v3 = fieldTerms(idosCredentialSubjectV3);
     const v4 = new Map(fieldTerms(idosCredentialSubjectV4));
+    // Fields only v4 has: the v3 context is closed.
+    const v4Only = ["personTaxIdSource"];
 
-    expect([...v4.keys()].sort()).toEqual(v3.map(([term]) => term).sort());
+    expect([...v4.keys()].sort()).toEqual([...v3.map(([term]) => term), ...v4Only].sort());
 
     for (const [term, type] of v3) {
       const expected = type === "xsd:date" ? "xsd:dateTime" : type;

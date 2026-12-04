@@ -15,6 +15,7 @@ import type {
   ScreeningSource,
   SourceOfFundsSource,
   SourceOfWealthSource,
+  TaxIdSource,
 } from "../schemas/enums";
 import type { idOSCredential, SignedCredentialContentReference } from "../types";
 
@@ -49,8 +50,9 @@ interface AddonSources {
 export type ClaimSources = {
   identity: "VERIFIED";
   address: ResidentialAddressSource;
+  tin: TaxIdSource;
 } & { [K in Addon]: AddonSources[K] };
-/** What a KYC credential claims: its identity, address, and each level addon. */
+/** What a KYC credential claims: its identity, address, TIN, and each level addon. */
 export type Claim = keyof ClaimSources;
 /** How a claim was obtained, for any claim. */
 export type ClaimSource = ClaimSources[Claim];

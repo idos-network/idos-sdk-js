@@ -6,12 +6,15 @@ import { EnvelopeV2 } from "../Envelope";
 import { VerifiableCredentialBase } from "../VerifiableCredential";
 import { Subject } from "./Subject";
 
-export class KycV3 extends VerifiableCredentialBase<EnvelopeV2, Subject> {
+export class KycV3<TSubject extends Subject = Subject> extends VerifiableCredentialBase<
+  EnvelopeV2,
+  TSubject
+> {
   static readonly envelopeContext: string = CONTEXT_IDOS_CREDENTIAL_V2;
   static readonly subjectContext: string = CONTEXT_IDOS_CREDENTIAL_V3_SUBJECT;
 
-  constructor() {
-    super(EnvelopeV2, Subject);
+  constructor(subjectClass: new () => TSubject = Subject as new () => TSubject) {
+    super(EnvelopeV2, subjectClass);
   }
 
   override level(): string {
@@ -110,6 +113,8 @@ export class KycV3 extends VerifiableCredentialBase<EnvelopeV2, Subject> {
     if (person && idDocument) claims.identity = "VERIFIED";
     if (biometric) claims.liveness = biometric.source;
     if (residentialAddress) claims.address = residentialAddress.source;
+    // KYC v3 has no field for where the TIN came from, so it counts as self-attested.
+    if (person?.taxIdNumber && person.taxIdIssuingCountry) claims.tin = "MANUAL";
     // A contact without a source predates the field and counts as verified, as in level().
     if (contact?.email) claims.email = contact.emailSource ?? "VERIFIED";
     if (contact?.phoneNumber) claims.phoneNumber = contact.phoneNumberSource ?? "VERIFIED";

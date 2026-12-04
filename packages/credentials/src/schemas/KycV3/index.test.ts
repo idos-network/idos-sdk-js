@@ -6,6 +6,7 @@ import type { VerifiableCredential } from "../../types";
 import { KycV3 } from ".";
 import { matchClaims } from "../../utils";
 import { registerTransliteration } from "../../utils/transliterate";
+import { KycV4 } from "../KycV4";
 
 /** A credential with the required sections filled in, ready to be extended per test. */
 function basicCredential(): KycV3 {
@@ -118,6 +119,56 @@ describe("KycV3 validity", () => {
       email: "MANUAL",
       phoneNumber: "VERIFIED",
     });
+  });
+
+  it("claims a TIN only with its issuing country, as self-attested in v3", () => {
+    const person = {
+      firstName: "John",
+      nationality: "US",
+      dateOfBirth: new Date("1990-01-01"),
+      taxIdNumber: "123-45-6789",
+    };
+
+    expect(new KycV3().addSection("person", person).claims()).toEqual({});
+    expect(
+      new KycV3().addSection("person", { ...person, taxIdIssuingCountry: "US" }).claims(),
+    ).toEqual({ tin: "MANUAL" });
+    expect(() =>
+      new KycV3().addSection("person", { ...person, taxIdSource: "DATABASE" } as never),
+    ).toThrow(/Unexpected person fields: taxIdSource/);
+  });
+
+  it("claims a TIN with its source in v4, and round-trips the source", async () => {
+    const person = {
+      firstName: "John",
+      nationality: "US",
+      dateOfBirth: new Date("1990-01-01"),
+      taxIdNumber: "123-45-6789",
+      taxIdIssuingCountry: "US",
+    };
+
+    expect(new KycV4().addSection("person", person).claims()).toEqual({ tin: "MANUAL" });
+    expect(() =>
+      new KycV4().addSection("person", { ...person, taxIdSource: "GPS" as never }),
+    ).toThrow();
+
+    const credential = new KycV4()
+      .setEnvelope({
+        id: "https://issuer.example/credentials/123",
+        issued: new Date("2022-01-01"),
+        approvedAt: new Date("2022-01-02"),
+      })
+      .setSubject({ id: "uuid:abc" })
+      .addSection("person", { ...person, taxIdSource: "DATABASE" });
+    expect(credential.claims()).toEqual({ tin: "DATABASE" });
+
+    const serialized = credential.serializeSubject();
+    expect(serialized).toMatchObject({ personTaxIdSource: "DATABASE" });
+
+    const roundTrip = new KycV4();
+    await roundTrip.deserialize(serializedCredential(serialized));
+    expect(roundTrip.subject.person?.taxIdSource).toBe("DATABASE");
+    expect(roundTrip.claims()).toEqual({ tin: "DATABASE" });
   });
 
   it("leaves a SELFIE without a liveness check out of the level", () => {
