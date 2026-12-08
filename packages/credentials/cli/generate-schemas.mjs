@@ -160,7 +160,7 @@ const configuration = [
     fieldContextOverrides: legacyKycFieldContextOverrides,
   },
   /*
-   * v4 and EDD v2 give every field an explicit IRI in the idOS vocabulary. The contexts above
+   * v4, EDD v2 and Selfie v1 give every field an explicit IRI in the idOS vocabulary. The contexts above
    * are signed into issued credentials and stay as they are.
    */
   {
@@ -173,6 +173,12 @@ const configuration = [
   {
     version: "VerifiableCredentialEddV2",
     jsonLd: "idos-credential-subject-edd-v2",
+    perFieldIri: true,
+  },
+  // KYC v4's biometric terms, so it adds none to the vocabulary.
+  {
+    version: "VerifiableCredentialSelfieV1",
+    jsonLd: "idos-credential-subject-selfie-v1",
     perFieldIri: true,
   },
   {

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { hasOnlyContextUrls, verifyCredential } from ".";
 import idosCredentialSubjectEddV2 from "../../assets/idos-credential-subject-edd-v2.json";
+import idosCredentialSubjectSelfieV1 from "../../assets/idos-credential-subject-selfie-v1.json";
 import idosCredentialSubjectV3 from "../../assets/idos-credential-subject-v3.json";
 import idosCredentialSubjectV4 from "../../assets/idos-credential-subject-v4.json";
 import { parseCredential } from "../parser";
@@ -12,11 +13,12 @@ import {
   VerifiableCredentialEddV2,
   VerifiableCredentialKycV3,
   VerifiableCredentialKycV4,
+  VerifiableCredentialSelfieV1,
 } from "../schemas";
 import { BASE_PUBLIC_URL, IDOS_PUBLIC_URL } from "../utils/loader";
 
 /*
- * KYC v4 and EDD v2 give every field an explicit IRI in the idOS vocabulary, so the proof binds
+ * KYC v4, EDD v2 and Selfie v1 give every field an explicit IRI in the idOS vocabulary, so the proof binds
  * each value to its field. That published contexts keep their definitions is checked in
  * `published-contexts.test.ts`.
  */
@@ -90,6 +92,20 @@ async function issueEdd(
     .issue(key);
 }
 
+async function issueSelfie(key: Ed25519VerificationKey2020) {
+  return new VerifiableCredentialSelfieV1()
+    .setEnvelope({ id: CRED_ID, issued: new Date("2022-01-01") })
+    .setSubject({ id: "uuid:abc" })
+    .addSection("biometric", {
+      source: "LIVENESS",
+      provider: "FaceTec",
+      selfieFile: Buffer.from("Selfie"),
+      selfieFileType: "image/jpeg",
+      selfieFileName: "selfie.jpg",
+    })
+    .issue(key);
+}
+
 /** Exchanges the values of two subject fields in place. */
 function rearrange(credential: { credentialSubject: unknown }, a: string, b: string) {
   const subject = subjectOf(credential);
@@ -100,6 +116,7 @@ describe("per-field IRI contexts", () => {
   it.each([
     ["KYC v4", idosCredentialSubjectV4],
     ["EDD v2", idosCredentialSubjectEddV2],
+    ["Selfie v1", idosCredentialSubjectSelfieV1],
   ])("%s gives every field its own IRI in the idOS vocabulary", (_name, context) => {
     const terms = fieldTerms(context);
     expect(terms.length).toBeGreaterThan(0);
@@ -121,6 +138,16 @@ describe("per-field IRI contexts", () => {
     }
   });
 
+  it("Selfie v1 has KYC v4's biometric terms and nothing else", () => {
+    const v4 = new Map(fieldTerms(idosCredentialSubjectV4));
+    const selfie = fieldTerms(idosCredentialSubjectSelfieV1);
+
+    expect(selfie.map(([term]) => term)).toEqual(
+      [...v4.keys()].filter((term) => term.startsWith("biometric")),
+    );
+    for (const [term, definition] of selfie) expect(definition).toEqual(v4.get(term));
+  });
+
   it("the vocabulary document lists every per-field IRI with its type", () => {
     const xml = readFileSync(new URL("../../assets/idos-vocab.xml", import.meta.url), "utf8");
     const listed = new Map(
@@ -132,7 +159,11 @@ describe("per-field IRI contexts", () => {
     );
 
     const expected = new Map<string, string>();
-    for (const context of [idosCredentialSubjectV4, idosCredentialSubjectEddV2]) {
+    for (const context of [
+      idosCredentialSubjectV4,
+      idosCredentialSubjectEddV2,
+      idosCredentialSubjectSelfieV1,
+    ]) {
       for (const [, definition] of fieldTerms(context)) {
         const { "@id": id, "@type": type } = definition as { "@id": string; "@type": string };
         expected.set(id, type.replace(/^xsd:/, "http://www.w3.org/2001/XMLSchema#"));
@@ -173,12 +204,26 @@ describe("field binding", () => {
     const [verifiedAfterTamper] = await verifyCredential(credential, [key]);
     expect(verifiedAfterTamper).toBe(false);
   });
+
+  it("rejects a Selfie v1 credential whose fields were rearranged after signing", async () => {
+    const key = await generateKey();
+    const credential = await issueSelfie(key);
+
+    const [verified] = await verifyCredential(credential, [key]);
+    expect(verified).toBe(true);
+
+    rearrange(credential, "biometricProvider", "biometricSelfieFileName");
+
+    const [verifiedAfterTamper] = await verifyCredential(credential, [key]);
+    expect(verifiedAfterTamper).toBe(false);
+  });
 });
 
 describe("context URLs", () => {
   it.each([
     ["KYC v4", (key: Ed25519VerificationKey2020) => issueKyc(VerifiableCredentialKycV4, key)],
     ["EDD v2", (key: Ed25519VerificationKey2020) => issueEdd(VerifiableCredentialEddV2, key)],
+    ["Selfie v1", issueSelfie],
   ])("%s names its idOS contexts under the idOS URL only", async (_name, issue) => {
     const credential = await issue(await generateKey());
     const urls = [
@@ -259,5 +304,15 @@ describe("parsing", () => {
     const credential = await issueEdd(VerifiableCredentialEddV2, key);
 
     expect(await parseCredential(credential)).toBeInstanceOf(VerifiableCredentialEddV2);
+  });
+
+  it("parses a Selfie v1 credential as SelfieV1, which is not a KYC credential", async () => {
+    const key = await generateKey();
+    const credential = await issueSelfie(key);
+
+    const parsed = await parseCredential(credential);
+
+    expect(parsed).toBeInstanceOf(VerifiableCredentialSelfieV1);
+    expect(parsed).not.toBeInstanceOf(VerifiableCredentialKycV3);
   });
 });

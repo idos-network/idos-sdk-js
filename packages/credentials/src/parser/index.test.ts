@@ -9,6 +9,7 @@ import {
   VerifiableCredentialKycV1,
   VerifiableCredentialKycV2,
   VerifiableCredentialKycV3,
+  VerifiableCredentialSelfieV1,
 } from "../schemas";
 import { CredentialValidationError } from "../schemas/utils";
 
@@ -28,6 +29,9 @@ const KYC_V3_SUBJECT_CONTEXT =
   "https://idos-network.github.io/idos-sdk-js/credentials/idos-credential-subject-v3.json";
 const EDD_V1_SUBJECT_CONTEXT =
   "https://idos-network.github.io/idos-sdk-js/credentials/idos-credential-subject-edd-v1.json";
+const CREDENTIALS_V2_IDOS_CONTEXT = "https://ns.idos.network/credentials/idos-credentials-v2.json";
+const SELFIE_V1_SUBJECT_CONTEXT =
+  "https://ns.idos.network/credentials/idos-credential-subject-selfie-v1.json";
 const FRONT_FILE = "<~7WNEbF8~>";
 const PROOF_FILE = "<~:i^JmAc~>";
 const SELFIE_FILE = "<~;e9cWBk7~>";
@@ -231,6 +235,51 @@ describe("parseCredential", () => {
     expect(parsed.subject.id).toBe("uuid:edd");
     expect(parsed.subject.edd?.occupation).toBe("AGRICULTURE");
     expect(parsed.subject.edd?.sourceOfFundsProofFile?.toString()).toBe("Proof");
+  });
+
+  it("returns a deserialized Selfie v1 container", async () => {
+    const { kycLevel: _kycLevel, ...envelope } = credential(CREDENTIALS_V2_IDOS_CONTEXT, {
+      "@context": [SELFIE_V1_SUBJECT_CONTEXT],
+      id: "uuid:selfie",
+      biometricSource: "LIVENESS",
+      biometricProvider: "FaceTec",
+      biometricSelfieFile: SELFIE_FILE,
+      biometricSelfieFileType: "image/jpeg",
+      biometricSelfieFileName: "selfie.jpg",
+    });
+    const parsed = await parseCredential(envelope);
+
+    expect(parsed).toBeInstanceOf(VerifiableCredentialSelfieV1);
+    if (!(parsed instanceof VerifiableCredentialSelfieV1)) throw new Error("expected selfie v1");
+    expect(parsed.subject.id).toBe("uuid:selfie");
+    expect(parsed.subject.biometric).toMatchObject({ source: "LIVENESS", provider: "FaceTec" });
+    expect(parsed.subject.biometric?.selfieFile).toEqual(Buffer.from("Selfie"));
+  });
+
+  it("rejects a Selfie v1 credential without its biometric section", async () => {
+    const { kycLevel: _kycLevel, ...envelope } = credential(CREDENTIALS_V2_IDOS_CONTEXT, {
+      "@context": [SELFIE_V1_SUBJECT_CONTEXT],
+      id: "uuid:selfie",
+    });
+
+    await expect(parseCredential(envelope)).rejects.toThrow(CredentialValidationError);
+  });
+
+  it("rejects a Selfie v1 credential carrying person fields", async () => {
+    const { kycLevel: _kycLevel, ...envelope } = credential(CREDENTIALS_V2_IDOS_CONTEXT, {
+      "@context": [SELFIE_V1_SUBJECT_CONTEXT],
+      id: "uuid:selfie",
+      biometricSource: "LIVENESS",
+      biometricProvider: "FaceTec",
+      biometricSelfieFile: SELFIE_FILE,
+      biometricSelfieFileType: "image/jpeg",
+      biometricSelfieFileName: "selfie.jpg",
+      personFirstName: "John",
+    });
+
+    await expect(parseCredential(envelope)).rejects.toThrow(
+      "Unexpected subject fields: personFirstName",
+    );
   });
 
   it("throws for an unknown subject context", async () => {

@@ -334,6 +334,8 @@ const filteredCredentials: idOSCredential[] = await idOSClient.filterCredentials
 
 This will return a list of `idOSCredentials` that match the filtering criteria.
 
+A user can also hold selfie credentials (`type: "selfie"` in the public notes): a selfie alone, with no identity data. They are not KYC credentials. To get only KYC credentials, pass `publicNotesFieldFilters: { pick: { type: ["kyc"] }, omit: {} }`, or require an `identity` claim.
+
 ### [ frontend ] Blob-backed access grant
 
 Ask the logged-in user to share a credential with your consumer keys. The user issues the shared copy (`issuer_auth_public_key` on the copy is the user-side share signer, not the original KYC issuer):
@@ -380,4 +382,4 @@ if (parsed instanceof VerifiableCredentialKycV3) {
 }
 ```
 
-Only KYC v4 and EDD v2 bind every value to its field name. In KYC v1–v3 and EDD v1, fields of the same datatype share one predicate, so the proof covers their values but not which field holds which value. Before a decision that depends on a specific field of such a credential (a country, a screening result), trust it only when the issuer wrote the copy you read: the `inserter_type` of the credential returned by `getCredentialSharedFromIDOS` is `dwg` or `mm_operator`, not `user`. Otherwise require a KYC v4 or EDD v2 credential.
+Only KYC v4, EDD v2 and Selfie v1 bind every value to its field name. In KYC v1–v3 and EDD v1, fields of the same datatype share one predicate, so the proof covers their values but not which field holds which value. Before a decision that depends on a specific field of such a credential (a country, a screening result), trust it only when the issuer wrote the copy you read: the `inserter_type` of the credential returned by `getCredentialSharedFromIDOS` is `dwg` or `mm_operator`, not `user`. Otherwise require a KYC v4 or EDD v2 credential.
