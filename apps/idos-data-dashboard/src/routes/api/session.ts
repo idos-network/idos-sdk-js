@@ -1,52 +1,6 @@
-import { getDb } from "@/core/db.server";
-import { getUserId, sessionStorage } from "@/core/sessions.server";
+import { sessionStorage } from "@/core/sessions.server";
 
 import type { Route } from "./+types/session";
-
-export async function loader({ request }: Route.LoaderArgs) {
-  const session = await sessionStorage.getSession(request.headers.get("Cookie"));
-
-  const userId = getUserId(session);
-
-  if (!userId) {
-    return Response.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  const user = await getDb().user.findUnique({
-    where: {
-      id: userId,
-    },
-    select: {
-      acceptedTermsAndConditions: true,
-      id: true,
-      relayPrivateKey: true,
-      consumerAuthKey: true,
-      consumerEncKey: true,
-      relayClientId: true,
-    },
-  });
-
-  if (!user) {
-    return Response.json({ error: "User not found" }, { status: 404 });
-  }
-
-  return Response.json(
-    {
-      userId,
-      acceptedTermsAndConditions: user.acceptedTermsAndConditions,
-      hasKeys:
-        user.relayPrivateKey !== null &&
-        user.consumerAuthKey !== null &&
-        user.consumerEncKey !== null,
-      relayClientId: user.relayClientId,
-    },
-    {
-      headers: {
-        "Set-Cookie": await sessionStorage.commitSession(session),
-      },
-    },
-  );
-}
 
 export async function action({ request }: Route.ActionArgs) {
   if (request.method !== "DELETE") {
