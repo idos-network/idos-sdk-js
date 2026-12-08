@@ -1,5 +1,13 @@
 # @idos-network/enclave
 
+## 3.0.7
+
+### Patch Changes
+
+- Updated dependencies [4ad41ea]
+- Updated dependencies [5d90439]
+  - @idos-network/credentials@4.4.0
+
 ## 3.0.6
 
 ### Patch Changes
