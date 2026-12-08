@@ -62,7 +62,8 @@ time. The package exports explicit versioned classes from
 Use explicit versioned classes when reading stored credentials with long-lived
 compatibility requirements. Use the latest version when creating new credentials.
 
-KYC v4 and EDD v2 carry the same fields as KYC v3 and EDD v1. Their subject
+KYC v4 and EDD v2 carry the same fields as KYC v3 and EDD v1, plus KYC v4's
+`person.taxIdSource` (`"MANUAL"` or `"DATABASE"`). Their subject
 contexts give every field an explicit, stable IRI in the
 `https://ns.idos.network/credentials#` namespace. Issue new credentials as KYC v4 or
 EDD v2. `VerifiableCredentialKycV4` extends `VerifiableCredentialKycV3`, so
