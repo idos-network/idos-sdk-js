@@ -10,8 +10,8 @@ import published from "./published-contexts.json";
  * verifier that fetches it has to get the same definitions the proof was made with. `published-contexts.json` records every published context and vocabulary
  * term, and the files must match it exactly.
  *
- * The record is append-only. A new term in a per-field-IRI context (KYC v4, EDD v2) is added to
- * the record in the same change. Never change or remove a recorded entry, including directives
+ * The record is append-only. A new term in a per-field-IRI context (KYC v4, EDD v2, Selfie v1)
+ * is added to the record in the same change. Never change or remove a recorded entry, including directives
  * such as `@protected` or `@language`: add a new context version instead. Contexts whose terms map
  * to datatypes (KYC v1–v3, EDD v1, the envelopes) are closed: don't add terms to them.
  */

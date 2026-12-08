@@ -5,6 +5,7 @@ import idosCredentialSubjectEddV1 from "../../assets/idos-credential-subject-edd
 import idosCredentialSubjectEddV2 from "../../assets/idos-credential-subject-edd-v2.json";
 // Maybe we can generate those imports alongside the JSON-LD
 import idosCredentialSubjectFaceIdV1 from "../../assets/idos-credential-subject-face-id-v1.json";
+import idosCredentialSubjectSelfieV1 from "../../assets/idos-credential-subject-selfie-v1.json";
 import idosCredentialSubjectV1 from "../../assets/idos-credential-subject-v1.json";
 import idosCredentialSubjectV2 from "../../assets/idos-credential-subject-v2.json";
 import idosCredentialSubjectV3 from "../../assets/idos-credential-subject-v3.json";
@@ -24,7 +25,7 @@ export const CONTEXT_ED25519_SIGNATURE_2020_V1 = "https://w3id.org/security/suit
 export const BASE_PUBLIC_URL = "https://idos-network.github.io/idos-sdk-js/credentials/";
 
 /**
- * The idOS-owned URL for the same files, named by KYC v4, EDD v2 and later versions. It serves
+ * The idOS-owned URL for the same files, named by KYC v4, EDD v2, Selfie v1 and later versions. It serves
  * `<IDOS_PUBLIC_URL><file>` as `<BASE_PUBLIC_URL><file>` (today a redirect, set up in the infra
  * repository), so the files can move to another host without changing any credential.
  */
@@ -38,11 +39,12 @@ export const CONTEXT_IDOS_CREDENTIAL_V3_SUBJECT: string = `${BASE_PUBLIC_URL}ido
 export const CONTEXT_IDOS_CREDENTIAL_V1_FACE_ID: string = `${BASE_PUBLIC_URL}idos-credential-subject-face-id-v1.json`;
 export const CONTEXT_IDOS_CREDENTIAL_V1_EDD: string = `${BASE_PUBLIC_URL}idos-credential-subject-edd-v1.json`;
 
-// KYC v4 and EDD v2 name every context of theirs, the envelopes included, under IDOS_PUBLIC_URL.
+// KYC v4, EDD v2 and Selfie v1 name every context of theirs, the envelopes included, under IDOS_PUBLIC_URL.
 export const CONTEXT_IDOS_CREDENTIAL_V1_IDOS_HOST: string = `${IDOS_PUBLIC_URL}idos-credentials-v1.json`;
 export const CONTEXT_IDOS_CREDENTIAL_V2_IDOS_HOST: string = `${IDOS_PUBLIC_URL}idos-credentials-v2.json`;
 export const CONTEXT_IDOS_CREDENTIAL_V4_SUBJECT: string = `${IDOS_PUBLIC_URL}idos-credential-subject-v4.json`;
 export const CONTEXT_IDOS_CREDENTIAL_V2_EDD: string = `${IDOS_PUBLIC_URL}idos-credential-subject-edd-v2.json`;
+export const CONTEXT_IDOS_CREDENTIAL_V1_SELFIE: string = `${IDOS_PUBLIC_URL}idos-credential-subject-selfie-v1.json`;
 
 export function buildDocumentLoader(): JsonLDDocumentLoaderInstance {
   const loader = new JsonLdDocumentLoader();
@@ -68,6 +70,9 @@ export function buildDocumentLoader(): JsonLDDocumentLoaderInstance {
   // EDD
   loader.addStatic(CONTEXT_IDOS_CREDENTIAL_V1_EDD, idosCredentialSubjectEddV1);
   loader.addStatic(CONTEXT_IDOS_CREDENTIAL_V2_EDD, idosCredentialSubjectEddV2);
+
+  // Selfie
+  loader.addStatic(CONTEXT_IDOS_CREDENTIAL_V1_SELFIE, idosCredentialSubjectSelfieV1);
 
   // DEPRECATED: Those should be removed
   [

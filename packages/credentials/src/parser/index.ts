@@ -8,6 +8,7 @@ import {
   VerifiableCredentialKycV2,
   VerifiableCredentialKycV3,
   VerifiableCredentialKycV4,
+  VerifiableCredentialSelfieV1,
 } from "../schemas";
 
 type CredentialWithContext = VerifiableCredential<unknown>;
@@ -20,7 +21,8 @@ export type ParsedCredential =
   | VerifiableCredentialKycV1
   | VerifiableCredentialKycV2
   | VerifiableCredentialKycV3
-  | VerifiableCredentialKycV4;
+  | VerifiableCredentialKycV4
+  | VerifiableCredentialSelfieV1;
 
 /*
  * Matched on the subject `@context`, which is unique per version — several versions share an
@@ -34,6 +36,7 @@ const VERSIONS: { readonly subjectContext: string; new (): ParsedCredential }[] 
   VerifiableCredentialKycV2,
   VerifiableCredentialKycV3,
   VerifiableCredentialKycV4,
+  VerifiableCredentialSelfieV1,
 ];
 
 function hasContext(input: CredentialWithContext, context: string): boolean {
