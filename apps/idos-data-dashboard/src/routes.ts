@@ -10,16 +10,7 @@ export default [
       route("settings", "routes/settings.tsx"),
       ...prefix("api", [
         route("profile", "routes/api/profile.ts"),
-        route("login", "routes/api/login.ts"),
         route("session", "routes/api/session.ts"),
-        route("keys", "routes/api/keys.ts"),
-        route("journeys", "routes/api/journeys.ts"),
-        route("developer-tc", "routes/api/developer-tc.ts"),
-        route("developer-credentials", "routes/api/developer-credentials.ts"),
-      ]),
-      ...prefix("developer", [
-        index("routes/developer/index.tsx"),
-        route("onboarding", "routes/developer/onboarding.tsx"),
       ]),
     ]),
   ]),

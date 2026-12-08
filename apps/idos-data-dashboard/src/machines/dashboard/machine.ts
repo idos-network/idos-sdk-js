@@ -205,7 +205,7 @@ export const dashboardMachine = setup({
       after: {
         0: [
           { target: "reconnecting", guard: "hasPersistedWallet" },
-          // The developer session is not bound to a wallet, so logout awaits its deletion.
+          // The session cookie is not bound to a wallet, so logout awaits its deletion.
           { target: "disconnecting", guard: "isClient" },
         ],
       },
@@ -504,7 +504,7 @@ export const dashboardMachine = setup({
       on: {
         RETRY: [
           {
-            // A new wallet must not inherit a developer cookie or FaceSign key the delete did not clear.
+            // A new wallet must not inherit a session cookie or FaceSign key the delete did not clear.
             guard: ({ context }) =>
               context.error === "Failed to delete session" ||
               context.error === "Failed to clear FaceSign keys",

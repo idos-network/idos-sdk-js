@@ -3,7 +3,6 @@ packages:
   - "packages/*"
 
 allowBuilds:
-  "@prisma/engines": true
   "@reown/appkit": false
   "@sentry/cli": true
   blake-hash: true
@@ -12,7 +11,6 @@ allowBuilds:
   esbuild: true
   lefthook: true
   msw: true
-  prisma: true
   protobufjs: false
   secp256k1: true
   tiny-secp256k1: true
@@ -88,7 +86,6 @@ catalogs:
   tanstack:
     "@tanstack/react-query": "^5.101.4"
     "@tanstack/react-query-devtools": "^5.101.4"
-    "@tanstack/react-table": "^8.21.3"
 
   testing:
     "vitest": "4.1.12"
@@ -118,7 +115,6 @@ minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - vite@8.4.1
 onlyBuiltDependencies:
-  - "@prisma/engines"
   - tiny-secp256k1
   - protobufjs
   - esbuild
@@ -129,7 +125,6 @@ onlyBuiltDependencies:
   - "bufferutil"
   - "es5-ext"
   - "lefthook"
-  - "prisma"
   - "secp256k1"
   - "usb"
   - "utf-8-validate"
@@ -162,9 +157,8 @@ overrides:
 
   # Security: Zod accumulates one issue per element of an unconstrained array (GHSA-mrhx-c7xc-m3w5).
   # Zod 3 has no patched release. Only the packages that depend on it are moved:
-  # @reown/appkit-wallet (z.object/string/email/record) and prisma-field-encryption (zod.z.object/array/readonly).
+  # @reown/appkit-wallet (z.object/string/email/record).
   "@reown/appkit-wallet>zod": "4.6.7"
-  "prisma-field-encryption>zod": "4.6.7"
 
   # Security: nanoid infinite loop (GHSA-28wg-ghj8-5hjv, GHSA-2v37-7h3g-55p8)
   "nanoid@3": "3.3.20"
