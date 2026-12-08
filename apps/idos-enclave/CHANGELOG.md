@@ -1,5 +1,11 @@
 # idos-enclave
 
+## 0.4.12
+
+### Patch Changes
+
+- @idos-network/enclave@3.0.7
+
 ## 0.4.11
 
 ### Patch Changes
