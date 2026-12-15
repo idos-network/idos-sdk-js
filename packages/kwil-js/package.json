@@ -49,20 +49,20 @@
     "typecheck": "tsc --noEmit && (test -f dist/index.d.mts || pnpm run build) && tsc -p integration/tsconfig.json"
   },
   "dependencies": {
-    "@noble/hashes": "^2.3.0",
-    "axios": "^1.19.0",
+    "@noble/hashes": "^2.4.0",
+    "axios": "^1.21.1",
     "lru-cache": "11.5.4"
   },
   "devDependencies": {
     "@types/node": "catalog:build",
     "@vitest/coverage-v8": "catalog:testing",
-    "dotenv": "^16.4.5",
+    "dotenv": "^16.6.1",
     "ethers": "catalog:ethereum",
     "scrypt-js": "^3.0.1",
     "tsdown": "catalog:build",
     "tweetnacl": "catalog:core",
     "typescript": "catalog:build",
-    "uuid": "^11.1.0",
+    "uuid": "^11.1.1",
     "vitest": "catalog:testing"
   },
   "engines": {

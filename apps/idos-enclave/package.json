@@ -22,7 +22,7 @@
     "@partisiablockchain/blockchain-api-transaction-client": "^5.214.0",
     "@preact/signals": "catalog:preact",
     "@stablelib/base64": "catalog:utils",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "lucide-preact": "^0.577.0",
     "preact": "catalog:preact",
     "tailwind-variants": "^1.0.0",
