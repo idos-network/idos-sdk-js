@@ -41,8 +41,9 @@ export const CONFIGS: Record<EnvironmentName, EnclaveConfig> = {
       contractAddress: "02b4a0a1bf8dd39b05f9082d60e992e7c455e1f957",
       numMalicious: 2,
       numNodes: 6,
-      // Any 3 shares rebuild a password; the enclave then checks the derived key against the
-      // profile's public key, which catches a wrong share. With 4 active engines, one can be down.
+      // Any 3 shares rebuild a password. With only 3, an altered share goes unnoticed, so the
+      // enclave then accepts the password only if its key matches the profile's public key.
+      // With 4 active engines, one can be down.
       numToReconstruct: 3,
       // Engines that no longer serve the contract, one per operator. They keep their places in
       // its node list, so every other share keeps its x-coordinate, but get no requests.

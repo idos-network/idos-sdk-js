@@ -80,6 +80,21 @@ class MPCTestEnclave extends LocalEnclave {
   }
 }
 
+// Keeps the real ensureMPCPassword; only the download from the engines is stubbed.
+class MPCDownloadTestEnclave extends LocalEnclave {
+  verified = false;
+
+  async getPasswordContext() {
+    return {
+      encryptionPasswordStore: "mpc",
+    } as const;
+  }
+
+  protected async downloadSecret() {
+    return { status: "ok", secret: Buffer.from("super-secret"), verified: this.verified };
+  }
+}
+
 describe("LocalEnclave", () => {
   const userId = "9f51b3b2-4cbe-4c2b-8ea3-0b0c1b2f1a11";
 
@@ -130,6 +145,50 @@ describe("LocalEnclave", () => {
     await expect(enclave.getPrivateEncryptionProfile()).rejects.toThrow(
       "Derived encryption public key does not match expectedUserEncryptionPublicKey",
     );
+  });
+
+  it("refuses an MPC password that neither the shares nor an expected public key can verify", async () => {
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+    } as LocalEnclaveOptions);
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toThrow(
+      "Too few MPC shares to verify the secret",
+    );
+  });
+
+  it("accepts an MPC password from too few shares once its key matches the expected one", async () => {
+    // keyDerivation is mocked above to return the bytes 0..31.
+    const secretKey = Uint8Array.from({ length: 32 }, (_, index) => index);
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+      expectedUserEncryptionPublicKey: base64Encode(
+        tweetnacl.box.keyPair.fromSecretKey(secretKey).publicKey,
+      ),
+    } as LocalEnclaveOptions);
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).resolves.toMatchObject({
+      userId,
+      encryptionPasswordStore: "mpc",
+    });
+  });
+
+  it("accepts an MPC password the shares verified, without an expected public key", async () => {
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+    } as LocalEnclaveOptions);
+    enclave.verified = true;
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).resolves.toMatchObject({
+      userId,
+      encryptionPasswordStore: "mpc",
+    });
   });
 
   it("requires origin authorization after deriving a key and keeps the profile if denied", async () => {

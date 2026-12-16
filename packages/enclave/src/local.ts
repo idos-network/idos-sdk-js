@@ -487,10 +487,21 @@ export class LocalEnclave<
 
   protected async ensureMPCPassword(userId: string = this.userId): Promise<string> {
     if (this.options?.mode !== "new") {
-      const { status: downloadStatus, secret: downloadedPassword } =
-        await this.downloadSecret(userId);
+      const {
+        status: downloadStatus,
+        secret: downloadedPassword,
+        verified,
+      } = await this.downloadSecret(userId);
 
       if (downloadStatus === "ok" && downloadedPassword) {
+        // Too few shares came back to catch an altered one. Such a password is trusted only once
+        // the key it derives matches the profile's, which createEncryptionProfileFromPassword
+        // checks against the expected public key.
+        if (!verified && !this.options.expectedUserEncryptionPublicKey) {
+          throw Error(
+            "Too few MPC shares to verify the secret, and no expected public key to check it against",
+          );
+        }
         return utf8Decode(downloadedPassword);
       }
 
@@ -514,9 +525,10 @@ export class LocalEnclave<
     return this.mpcClientInstance;
   }
 
-  private async downloadSecret(userId: string): Promise<{
+  protected async downloadSecret(userId: string): Promise<{
     status: string;
     secret: Buffer<ArrayBufferLike> | undefined;
+    verified: boolean;
   }> {
     // I really don't like this, I guess the walletAddress should be stored in the store.
     if (!this.options.walletAddress) {

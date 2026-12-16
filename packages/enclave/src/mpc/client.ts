@@ -56,6 +56,7 @@ export class Client {
   private signerPublicKey: string | undefined;
   private factory: ShamirFactory;
   private numNodes: number;
+  private readonly numMalicious: number;
 
   constructor(
     baseUrl: string,
@@ -72,6 +73,7 @@ export class Client {
     this.contractAddress = contractAddress;
     this.retiredNodes = new Set((options.retiredNodes ?? []).map(normalizeNodeAddress));
     this.numToReconstruct = numToReconstruct;
+    this.numMalicious = numMalicious;
 
     this.reconfigure(walletType, signerAddress, signerPublicKey);
     
@@ -230,12 +232,21 @@ export class Client {
     };
   }
 
+  /**
+   * Downloads the shares of a secret and rebuilds it.
+   *
+   * `verified` says whether the shares themselves vouch for the secret. A share is a point on a
+   * polynomial of degree `numMalicious`, so `numMalicious + 1` points always fit one: with only
+   * that many shares, an altered share goes unnoticed and yields a wrong secret. With at least one
+   * share more, an altered share no longer fits and reconstruction fails. When `verified` is
+   * false, check the secret some other way (such as the public key it derives) before trusting it.
+   */
   public async downloadSecret(
     id: string,
     downloadRequest: DownloadSignatureMessage,
     signature: Bytes,
     secretKey: Uint8Array,
-  ): Promise<{ status: string; secret: Buffer | undefined }> {
+  ): Promise<{ status: string; secret: Buffer | undefined; verified: boolean }> {
     const engineClients = await this.getEngines();
     const secretShares = await Promise.all(
       engineClients.map((engineClient) =>
@@ -249,17 +260,18 @@ export class Client {
 
     const served = secretShares.filter((item) => item.status !== RETIRED_STATUS);
     if (served.every((item) => item.status === "404")) {
-      return { status: "not-stored", secret: undefined };
+      return { status: "not-stored", secret: undefined, verified: false };
     }
 
+    const received = secretShares.filter((item) => item.share !== undefined).length;
     var secret: Buffer;
     try {
       secret = this.factory
         .fromSharesBytes(secretShares.map((item) => item.share))
         .reconstructPlainText();
-      return { status: "ok", secret };
+      return { status: "ok", secret, verified: received > this.numMalicious + 1 };
     } catch (_e) {
-      return { status: "error", secret: undefined };
+      return { status: "error", secret: undefined, verified: false };
     }
   }
 

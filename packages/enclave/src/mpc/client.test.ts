@@ -39,7 +39,7 @@ function serializedState(): string {
 /** Engines keyed by endpoint: what they store, whether they answer, and the calls they got. */
 const engines = new Map<
   string,
-  { stored?: string; down: boolean; calls: string[]; keyPair: nacl.BoxKeyPair }
+  { stored?: string; down: boolean; altered: boolean; calls: string[]; keyPair: nacl.BoxKeyPair }
 >();
 
 function engineAt(endpoint: string) {
@@ -69,12 +69,10 @@ async function fakeFetch(input: string | URL | Request, init?: RequestInit): Pro
     if (engine.stored === undefined) return json(404);
     const nonce = nacl.randomBytes(nacl.box.nonceLength);
     const recipient = ethers.getBytes(body.public_key);
-    const encrypted = nacl.box(
-      ethers.getBytes(engine.stored),
-      nonce,
-      recipient,
-      engine.keyPair.secretKey,
-    );
+    const share = ethers.getBytes(engine.stored).slice();
+    // The first 32 bytes are blinding; change the share itself.
+    if (engine.altered) share[32] ^= 0xff;
+    const encrypted = nacl.box(share, nonce, recipient, engine.keyPair.secretKey);
     return json(200, {
       encrypted_share: ethers.hexlify(encrypted),
       public_key: ethers.hexlify(engine.keyPair.publicKey),
@@ -115,7 +113,12 @@ function callsTo(node: (typeof NODES)[number]) {
 beforeEach(() => {
   engines.clear();
   for (const node of NODES) {
-    engines.set(node.endpoint, { down: false, calls: [], keyPair: nacl.box.keyPair() });
+    engines.set(node.endpoint, {
+      down: false,
+      altered: false,
+      calls: [],
+      keyPair: nacl.box.keyPair(),
+    });
   }
   vi.spyOn(ChainControllerApi.prototype, "getContract").mockResolvedValue({
     serializedContract: serializedState(),
@@ -145,10 +148,12 @@ describe("Client with retired nodes", () => {
   it("rebuilds the secret from the active nodes without asking the retired ones", async () => {
     await upload(newClient(), "password");
 
-    const { status, secret } = await download(newClient());
+    const { status, secret, verified } = await download(newClient());
 
     expect(status).toBe("ok");
     expect(secret?.toString()).toBe("password");
+    // Four shares on a degree-2 polynomial: one more than needed, so they vouch for the secret.
+    expect(verified).toBe(true);
     for (const node of RETIRED) expect(callsTo(node)).toEqual([]);
   });
 
@@ -165,10 +170,34 @@ describe("Client with retired nodes", () => {
     await upload(newClient(), "password");
     engineAt(NODES[0].endpoint).down = true;
 
-    const { status, secret } = await download(newClient());
+    const { status, secret, verified } = await download(newClient());
 
     expect(status).toBe("ok");
     expect(secret?.toString()).toBe("password");
+    // Three shares fit a degree-2 polynomial whatever they hold, so the caller must check it.
+    expect(verified).toBe(false);
+  });
+
+  it("refuses a secret when one of four shares was altered", async () => {
+    await upload(newClient(), "password");
+    engineAt(NODES[0].endpoint).altered = true;
+
+    const { status, secret } = await download(newClient());
+
+    expect(status).toBe("error");
+    expect(secret).toBeUndefined();
+  });
+
+  it("marks a secret rebuilt from three shares as unverified, since an altered one fits", async () => {
+    await upload(newClient(), "password");
+    engineAt(NODES[0].endpoint).down = true;
+    engineAt(NODES[1].endpoint).altered = true;
+
+    const { status, secret, verified } = await download(newClient());
+
+    expect(status).toBe("ok");
+    expect(secret?.toString()).not.toBe("password");
+    expect(verified).toBe(false);
   });
 
   it("fails when two active nodes are down", async () => {
