@@ -340,7 +340,7 @@ export class LocalEnclave<
     if (context.encryptionPasswordStore === "mpc") {
       // TODO: This is resetting duration, but should?
       rememberDuration = undefined;
-      password = await this.ensureMPCPassword(userId);
+      password = await this.ensureMPCPassword(userId, expectedPublicKey);
       encryptionPasswordStore = "mpc";
     }
 
@@ -357,6 +357,7 @@ export class LocalEnclave<
       password,
       userId,
       encryptionPasswordStore,
+      expectedPublicKey,
     );
     // Only a saved profile gets a new deadline, so a failed unlock cannot extend the old one.
     await this.store.setRememberDuration(rememberDuration);
@@ -438,6 +439,9 @@ export class LocalEnclave<
    * @param password - The password to use.
    * @param userId - The user id to use.
    * @param encryptionPasswordStore - The encryption password store to use.
+   * @param expectedPublicKey - The public key the derived key must match, if any. Defaults to
+   * the one configured when the call starts, so a reconfigure while the key is derived cannot
+   * remove the check.
    *
    * @returns The encryption profile.
    */
@@ -445,12 +449,12 @@ export class LocalEnclave<
     password: string,
     userId: string,
     encryptionPasswordStore: EncryptionPasswordStore,
+    expectedPublicKey: string | undefined = this.options.expectedUserEncryptionPublicKey,
   ): Promise<PrivateEncryptionProfile> {
     const secretKey = await keyDerivation(password, userId);
 
     const keyPair = nacl.box.keyPair.fromSecretKey(secretKey);
 
-    const expectedPublicKey = this.options.expectedUserEncryptionPublicKey;
     if (expectedPublicKey && base64Encode(keyPair.publicKey) !== expectedPublicKey) {
       throw new Error(
         "Derived encryption public key does not match expectedUserEncryptionPublicKey",
@@ -485,7 +489,14 @@ export class LocalEnclave<
     return profile;
   }
 
-  protected async ensureMPCPassword(userId: string = this.userId): Promise<string> {
+  /**
+   * @param expectedPublicKey - The key the unlock checks the derived key against. The caller reads
+   * it once, with userId, and passes the same value to createEncryptionProfileFromPassword.
+   */
+  protected async ensureMPCPassword(
+    userId: string = this.userId,
+    expectedPublicKey: string | undefined = this.options.expectedUserEncryptionPublicKey,
+  ): Promise<string> {
     if (this.options?.mode !== "new") {
       const {
         status: downloadStatus,
@@ -495,9 +506,9 @@ export class LocalEnclave<
 
       if (downloadStatus === "ok" && downloadedPassword) {
         // Too few shares came back to catch an altered one. Such a password is trusted only once
-        // the key it derives matches the profile's, which createEncryptionProfileFromPassword
-        // checks against the expected public key.
-        if (!verified && !this.options.expectedUserEncryptionPublicKey) {
+        // the key it derives matches expectedPublicKey, which the caller passes on to
+        // createEncryptionProfileFromPassword.
+        if (!verified && !expectedPublicKey) {
           throw Error(
             "Too few MPC shares to verify the secret, and no expected public key to check it against",
           );

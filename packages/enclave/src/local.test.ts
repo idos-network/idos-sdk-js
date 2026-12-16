@@ -177,6 +177,24 @@ describe("LocalEnclave", () => {
     });
   });
 
+  it("checks an MPC password from too few shares even if the parent drops the expected key", async () => {
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+      expectedUserEncryptionPublicKey: base64Encode(new Uint8Array(32).fill(1)),
+    } as LocalEnclaveOptions);
+    // The parent clears the key while the password's key is derived.
+    vi.mocked(keyDerivation).mockImplementationOnce(async () => {
+      await enclave.reconfigure({ expectedUserEncryptionPublicKey: undefined });
+      return Uint8Array.from({ length: 32 }, (_, index) => index);
+    });
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toThrow(
+      "Derived encryption public key does not match expectedUserEncryptionPublicKey",
+    );
+  });
+
   it("accepts an MPC password the shares verified, without an expected public key", async () => {
     const enclave = new MPCDownloadTestEnclave({
       userId,
