@@ -1,9 +1,12 @@
 import { LogOutIcon, ShieldUserIcon, SmilePlusIcon } from "lucide-react";
+import { useEffect } from "react";
 import { Outlet } from "react-router";
 
+import { KeyResetScreen } from "@/components/key-reset/key-reset-screen";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { ConnectWallet } from "@/connect-wallet";
+import { KEY_RESET_NEEDED_EVENT } from "@/lib/key-reset";
 import { useActorRef, useSelector } from "@/machines/dashboard/provider";
 import {
   selectError,
@@ -12,6 +15,7 @@ import {
   selectIsDisconnected,
   selectIsDisconnecting,
   selectIsError,
+  selectIsKeyReset,
   selectIsLoading,
   selectIsNoProfile,
   selectLoggedInClient,
@@ -28,6 +32,13 @@ export default function AppLayout() {
   const isError = useSelector(selectIsError);
   const error = useSelector(selectError);
   const idOSClient = useSelector(selectLoggedInClient);
+  const isKeyReset = useSelector(selectIsKeyReset);
+
+  useEffect(() => {
+    const onKeyResetNeeded = () => send({ type: "KEY_RESET_NEEDED" });
+    document.addEventListener(KEY_RESET_NEEDED_EVENT, onKeyResetNeeded);
+    return () => document.removeEventListener(KEY_RESET_NEEDED_EVENT, onKeyResetNeeded);
+  }, [send]);
 
   if (isError) {
     return (
@@ -50,6 +61,10 @@ export default function AppLayout() {
         </div>
       </div>
     );
+  }
+
+  if (isKeyReset && idOSClient) {
+    return <KeyResetScreen />;
   }
 
   if (isLoading || isDisconnecting || isConnectingFaceSign || isCreatingProfile) {

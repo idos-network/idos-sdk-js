@@ -234,4 +234,56 @@ describe("dashboard machine session lifecycle", () => {
     expect(actor.getSnapshot().matches("disconnecting")).toBe(false);
     actor.stop();
   });
+
+  it("leaves the dashboard for the new key screen and logs in again after the reset", async () => {
+    let initializations = 0;
+    const actor = createActor(
+      dashboardMachine.provide({
+        actors: {
+          reconnectWallet: fromPromise<ReconnectWalletOutput, ReconnectWalletInput>(async () => ({
+            nearSelector: null,
+          })),
+          initializeIdOS: fromPromise<InitializeIdOSOutput, InitializeIdOSInput>(async () => {
+            initializations += 1;
+            return { client: {} as InitializeIdOSOutput["client"], hasProfile: true };
+          }),
+          watchEvmAccount: fromCallback<DashboardEvent, WatchEvmAccountInput>(() => {}),
+          disconnect: fromPromise<void, DisconnectInput>(async () => {}),
+        },
+      }),
+    );
+    actor.start();
+    await waitFor(actor, (s) => s.matches("loggedIn"));
+
+    actor.send({ type: "KEY_RESET_NEEDED" });
+    expect(actor.getSnapshot().matches("keyReset")).toBe(true);
+    actor.send({ type: "KEY_RESET_CANCEL" });
+    expect(actor.getSnapshot().matches("loggedIn")).toBe(true);
+
+    actor.send({ type: "KEY_RESET_NEEDED" });
+    actor.send({ type: "KEY_RESET_DONE" });
+    await waitFor(actor, (s) => s.matches("loggedIn"));
+    expect(initializations).toBe(2);
+    actor.stop();
+  });
+
+  it("ignores a key reset request before the profile is logged in", async () => {
+    const actor = start(() => new Promise(() => {}));
+
+    await waitFor(actor, (s) => s.matches("reconnecting"));
+    actor.send({ type: "KEY_RESET_NEEDED" });
+    expect(actor.getSnapshot().matches("reconnecting")).toBe(true);
+    actor.stop();
+  });
+
+  it("disconnects from the new key screen", async () => {
+    const actor = start(async () => ({ nearSelector: null }));
+
+    await waitFor(actor, (s) => s.matches("loggedIn"));
+    actor.send({ type: "KEY_RESET_NEEDED" });
+    actor.send({ type: "DISCONNECT" });
+    await waitFor(actor, (s) => s.matches("disconnected"));
+    expect(disconnectCalls).toBe(1);
+    actor.stop();
+  });
 });

@@ -22,6 +22,10 @@ export type DashboardEvent =
   | { type: "DISCONNECT" }
   | { type: "CREATE_PROFILE" }
   | { type: "RETRY" }
+  // The enclave can't open the profile's key; the user may set up a new one.
+  | { type: "KEY_RESET_NEEDED" }
+  | { type: "KEY_RESET_DONE" }
+  | { type: "KEY_RESET_CANCEL" }
   | {
       type: "WALLET_CONNECTED";
       walletAddress: string;
@@ -490,6 +494,23 @@ export const dashboardMachine = setup({
       },
       on: {
         DISCONNECT: "disconnecting",
+        KEY_RESET_NEEDED: "keyReset",
+      },
+    },
+
+    keyReset: {
+      invoke: {
+        src: "watchEvmAccount",
+        input: ({ context }): WatchEvmAccountInput => ({
+          walletType: context.walletType,
+          walletAddress: context.walletAddress,
+        }),
+      },
+      on: {
+        DISCONNECT: "disconnecting",
+        // Logging in again picks up the profile's new key.
+        KEY_RESET_DONE: "initializingIdOS",
+        KEY_RESET_CANCEL: "loggedIn",
       },
     },
 

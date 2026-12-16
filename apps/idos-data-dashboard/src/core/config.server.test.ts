@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ALLOWED_NODE_URLS, assertAllowedUrl } from "./config.server";
+import { ALLOWED_NODE_URLS, ALLOWED_RELAY_URLS, assertAllowedUrl } from "./config.server";
 
 describe("assertAllowedUrl", () => {
   it.each([...ALLOWED_NODE_URLS, ...ALLOWED_NODE_URLS.map((u) => `${u}/`)])(
@@ -45,5 +45,17 @@ describe("assertAllowedUrl", () => {
     expect(() =>
       assertAllowedUrl("X", "https://attacker.example", ALLOWED_NODE_URLS, true),
     ).toThrow(/not allowed/);
+  });
+});
+
+describe("relay URLs", () => {
+  it.each(ALLOWED_RELAY_URLS)("accepts %s", (url) => {
+    expect(assertAllowedUrl("RELAY_URL", url, ALLOWED_RELAY_URLS, false)).toBe(url);
+  });
+
+  it("refuses a node URL as the relay", () => {
+    expect(() =>
+      assertAllowedUrl("RELAY_URL", "https://nodes.idos.network", ALLOWED_RELAY_URLS, false),
+    ).toThrow(/RELAY_URL/);
   });
 });
