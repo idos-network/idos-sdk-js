@@ -26,10 +26,31 @@ import {
 } from "./types";
 import invariant from "tiny-invariant";
 
+/** Status reported for a retired node's share, which is never requested. */
+const RETIRED_STATUS = "retired";
+
+function normalizeNodeAddress(address: string): string {
+  return address.toLowerCase().replace(/^0x/, "");
+}
+
+/** Settings for {@link Client} that most callers leave at their defaults. */
+export interface ClientOptions {
+  /**
+   * Blockchain addresses of engines that no longer serve the contract, in hex as the contract
+   * state lists them. They keep their places in the contract's node list, because a node's place
+   * is the x-coordinate of the share it holds, but the client sends them nothing: their shares
+   * are never uploaded, and secrets are rebuilt from the other engines.
+   */
+  retiredNodes?: readonly string[];
+}
+
 export class Client {
   private readonly baseUrl: string;
   private readonly contractAddress: PbcAddress;
-  private engines: EngineClient[] | undefined;
+  /** One entry per node in the contract, in contract order; undefined for a retired node. */
+  private engines: Array<EngineClient | undefined> | undefined;
+  private readonly retiredNodes: ReadonlySet<string>;
+  private readonly numToReconstruct: number;
   private walletType!: WalletType;
   private signerAddress!: string;
   private signerPublicKey: string | undefined;
@@ -45,9 +66,12 @@ export class Client {
     walletType: WalletType,
     signerAddress: string,
     signerPublicKey?: string,
+    options: ClientOptions = {},
   ) {
     this.baseUrl = baseUrl;
     this.contractAddress = contractAddress;
+    this.retiredNodes = new Set((options.retiredNodes ?? []).map(normalizeNodeAddress));
+    this.numToReconstruct = numToReconstruct;
 
     this.reconfigure(walletType, signerAddress, signerPublicKey);
     
@@ -108,6 +132,8 @@ export class Client {
     const promises = [];
     for (let i = 0; i < engineClients.length; i++) {
       const engineClient = engineClients[i];
+      // A retired node's share is never sent; its commitment still goes into the signed message.
+      if (engineClient === undefined) continue;
       const uploadRequest: Sharing = {
         ...uploadSignature,
         share_data: ethers.hexlify(blindedShares[i]),
@@ -210,17 +236,19 @@ export class Client {
     signature: Bytes,
     secretKey: Uint8Array,
   ): Promise<{ status: string; secret: Buffer | undefined }> {
-    const shares = [];
     const engineClients = await this.getEngines();
-    for (let i = 0; i < engineClients.length; i++) {
-      const engineClient = engineClients[i];
-      shares.push(engineClient.downloadAndDecrypt(id, downloadRequest, signature, secretKey));
-    }
-    const secretShares = await Promise.all(shares);
+    const secretShares = await Promise.all(
+      engineClients.map((engineClient) =>
+        engineClient === undefined
+          ? Promise.resolve({ share: undefined, status: RETIRED_STATUS })
+          : engineClient.downloadAndDecrypt(id, downloadRequest, signature, secretKey),
+      ),
+    );
 
     console.log({ secretSharesDownloadStatuses: secretShares.map((item) => item.status) });
 
-    if (secretShares.every((item) => item.status === "404")) {
+    const served = secretShares.filter((item) => item.status !== RETIRED_STATUS);
+    if (served.every((item) => item.status === "404")) {
       return { status: "not-stored", secret: undefined };
     }
 
@@ -353,6 +381,7 @@ export class Client {
     const promises = [];
     for (let i = 0; i < engineClients.length; i++) {
       const engineClient = engineClients[i];
+      if (engineClient === undefined) continue;
       promises.push(engineClient.sendAddAddress(userId, message, signature));
     }
     const statuses = await Promise.all(promises);
@@ -373,6 +402,7 @@ export class Client {
     const promises = [];
     for (let i = 0; i < engineClients.length; i++) {
       const engineClient = engineClients[i];
+      if (engineClient === undefined) continue;
       promises.push(engineClient.sendRemoveAddress(userId, message, signature));
     }
     const statuses = await Promise.all(promises);
@@ -392,15 +422,32 @@ export class Client {
     };
   }
 
-  private async getEngines(): Promise<EngineClient[]> {
+  private async getEngines(): Promise<Array<EngineClient | undefined>> {
     if (this.engines === undefined) {
       const chainController = new ChainControllerApi(new Configuration({ basePath: this.baseUrl }));
       const rawState = await chainController.getContract({ address: this.contractAddress });
       // oxlint-disable-next-line typescript/no-non-null-assertion -- we know serializedContract is present here
       const state = deserializeState(Buffer.from(rawState.serializedContract!, "base64"));
-      this.engines = state.nodes.map(
-        (value) => new EngineClient(value.endpoint, this.contractAddress, this.walletType),
+      const addresses = state.nodes.map((value) => normalizeNodeAddress(value.address.asString()));
+
+      // A mistyped address would leave a dead engine in use, so refuse to guess.
+      const unknown = [...this.retiredNodes].filter((address) => !addresses.includes(address));
+      if (unknown.length > 0) {
+        throw new Error(`Retired MPC nodes are not in the contract: ${unknown.join(", ")}`);
+      }
+
+      const engines = state.nodes.map((value, index) =>
+        this.retiredNodes.has(addresses[index])
+          ? undefined
+          : new EngineClient(value.endpoint, this.contractAddress, this.walletType),
       );
+      const active = engines.filter((engine) => engine !== undefined).length;
+      if (active < this.numToReconstruct) {
+        throw new Error(
+          `Only ${active} MPC nodes are active, but ${this.numToReconstruct} are needed to rebuild a secret`,
+        );
+      }
+      this.engines = engines;
     }
     return this.engines;
   }

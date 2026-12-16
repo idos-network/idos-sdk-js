@@ -43,6 +43,8 @@ export interface LocalEnclaveOptions extends EnclaveOptions {
     numMalicious: number;
     numNodes: number;
     numToReconstruct: number;
+    /** Engines that no longer serve the contract; see `ClientOptions.retiredNodes` in `mpc/client`. */
+    retiredNodes?: readonly string[];
   };
 }
 
@@ -88,6 +90,7 @@ export class LocalEnclave<
         options.walletType ?? "EVM",
         options.walletAddress ?? "",
         options.walletPublicKey,
+        { retiredNodes: options.mpcConfiguration.retiredNodes },
       );
     }
   }

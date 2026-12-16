@@ -22,7 +22,13 @@ describe("resolveConfig", () => {
         contractAddress: "02b4a0a1bf8dd39b05f9082d60e992e7c455e1f957",
         numMalicious: 2,
         numNodes: 6,
-        numToReconstruct: 4,
+        numToReconstruct: 3,
+        retiredNodes: [
+          // cspell:disable-next-line
+          "00643403375692b3749b9908b0058f3266f983f6be",
+          // cspell:disable-next-line
+          "00d0e546e46d6cfa7f3fdaa14ec813560dfe190b6d",
+        ],
       },
     });
   });
@@ -74,12 +80,18 @@ describe("CONFIGS", () => {
       expect(mpc.numToReconstruct).toBeGreaterThanOrEqual(mpc.numMalicious + 1);
       expect(mpc.numToReconstruct).toBeLessThanOrEqual(mpc.numNodes);
       expect(new URL(mpc.nodeUrl).protocol).toBe("https:");
+      // One active engine can be down and every password can still be rebuilt.
+      const retired = mpc.retiredNodes ?? [];
+      expect(new Set(retired).size).toBe(retired.length);
+      for (const address of retired) expect(address).toMatch(/^[0-9a-f]{42}$/);
+      expect(mpc.numNodes - retired.length).toBeGreaterThan(mpc.numToReconstruct);
     }
   });
 
-  it("pins production to six nodes and the idOS reader", () => {
+  it("pins production to six nodes, two of them retired, and the idOS reader", () => {
     const mpc = CONFIGS.production.mpcConfiguration;
     expect(mpc?.numNodes).toBe(6);
+    expect(mpc?.retiredNodes).toHaveLength(2);
     expect(new URL(mpc?.nodeUrl ?? "").hostname).toBe("partisia-reader-node.idos.network");
   });
 
