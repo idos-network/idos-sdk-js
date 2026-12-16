@@ -357,7 +357,7 @@ export class LocalEnclave<
       password,
       userId,
       encryptionPasswordStore,
-      expectedPublicKey,
+      { expectedPublicKey },
     );
     // Only a saved profile gets a new deadline, so a failed unlock cannot extend the old one.
     await this.store.setRememberDuration(rememberDuration);
@@ -439,9 +439,10 @@ export class LocalEnclave<
    * @param password - The password to use.
    * @param userId - The user id to use.
    * @param encryptionPasswordStore - The encryption password store to use.
-   * @param expectedPublicKey - The public key the derived key must match, if any. Defaults to
-   * the one configured when the call starts, so a reconfigure while the key is derived cannot
-   * remove the check.
+   * @param check - The public key the derived key must match. `{ expectedPublicKey: undefined }`
+   * means no check: a caller that read the key earlier passes it here, and the method does not
+   * read the configured one again. Without this argument, the key configured when the call
+   * starts is used, so a reconfigure while the key is derived cannot remove the check.
    *
    * @returns The encryption profile.
    */
@@ -449,7 +450,9 @@ export class LocalEnclave<
     password: string,
     userId: string,
     encryptionPasswordStore: EncryptionPasswordStore,
-    expectedPublicKey: string | undefined = this.options.expectedUserEncryptionPublicKey,
+    { expectedPublicKey }: { expectedPublicKey: string | undefined } = {
+      expectedPublicKey: this.options.expectedUserEncryptionPublicKey,
+    },
   ): Promise<PrivateEncryptionProfile> {
     const secretKey = await keyDerivation(password, userId);
 
@@ -490,12 +493,15 @@ export class LocalEnclave<
   }
 
   /**
-   * @param expectedPublicKey - The key the unlock checks the derived key against. The caller reads
-   * it once, with userId, and passes the same value to createEncryptionProfileFromPassword.
+   * @param userId - The user the unlock is for.
+   * @param expectedPublicKey - The key the unlock checks the derived key against, or undefined
+   * if it has none. The caller reads it once, with userId, and passes the same value to
+   * createEncryptionProfileFromPassword. Both are required, so neither is read here from the
+   * options, which the parent can change while the unlock runs.
    */
   protected async ensureMPCPassword(
-    userId: string = this.userId,
-    expectedPublicKey: string | undefined = this.options.expectedUserEncryptionPublicKey,
+    userId: string,
+    expectedPublicKey: string | undefined,
   ): Promise<string> {
     if (this.options?.mode !== "new") {
       const {

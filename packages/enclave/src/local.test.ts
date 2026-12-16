@@ -83,6 +83,8 @@ class MPCTestEnclave extends LocalEnclave {
 // Keeps the real ensureMPCPassword; only the download from the engines is stubbed.
 class MPCDownloadTestEnclave extends LocalEnclave {
   verified = false;
+  // Runs while the shares download, before the secret comes back.
+  onDownload: () => Promise<void> = async () => {};
 
   async getPasswordContext() {
     return {
@@ -91,6 +93,7 @@ class MPCDownloadTestEnclave extends LocalEnclave {
   }
 
   protected async downloadSecret() {
+    await this.onDownload();
     return { status: "ok", secret: Buffer.from("super-secret"), verified: this.verified };
   }
 }
@@ -192,6 +195,29 @@ describe("LocalEnclave", () => {
 
     await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toThrow(
       "Derived encryption public key does not match expectedUserEncryptionPublicKey",
+    );
+  });
+
+  it("checks an MPC password from too few shares against the key read when the unlock starts", async () => {
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+    } as LocalEnclaveOptions);
+    // The unlock starts without a key. The parent sets one while the prompt is open,
+    // then clears it again while the shares download.
+    vi.spyOn(enclave, "getPasswordContext").mockImplementationOnce(async () => {
+      await enclave.reconfigure({
+        expectedUserEncryptionPublicKey: base64Encode(new Uint8Array(32).fill(1)),
+      });
+      return { encryptionPasswordStore: "mpc" } as const;
+    });
+    enclave.onDownload = async () => {
+      await enclave.reconfigure({ expectedUserEncryptionPublicKey: undefined });
+    };
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toThrow(
+      "Too few MPC shares to verify the secret",
     );
   });
 
