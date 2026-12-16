@@ -7,6 +7,7 @@ import { MemoryStore } from "@idos-network/utils/store";
 import tweetnacl from "tweetnacl";
 import { describe, expect, it, vi } from "vitest";
 
+import { EncryptionKeyMismatchError, isEncryptionKeyResetError } from "./errors.js";
 import { STORAGE_KEYS } from "./keys.js";
 import { LocalEnclave, type LocalEnclaveOptions } from "./local.js";
 
@@ -136,7 +137,7 @@ describe("LocalEnclave", () => {
     ).resolves.toMatchObject({ userId, encryptionPasswordStore: "user" });
   });
 
-  it("rejects MPC unlock when the downloaded password derives a mismatched public key", async () => {
+  it("reports a key mismatch when the downloaded MPC password derives another public key", async () => {
     const store = new MemoryStore();
     const enclave = new MPCTestEnclave({
       userId,
@@ -145,9 +146,9 @@ describe("LocalEnclave", () => {
       expectedUserEncryptionPublicKey: base64Encode(new Uint8Array(32).fill(1)),
     } as LocalEnclaveOptions);
 
-    await expect(enclave.getPrivateEncryptionProfile()).rejects.toThrow(
-      "Derived encryption public key does not match expectedUserEncryptionPublicKey",
-    );
+    const error = await enclave.getPrivateEncryptionProfile().catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(EncryptionKeyMismatchError);
+    expect(isEncryptionKeyResetError(error)).toBe(true);
   });
 
   it("refuses an MPC password that neither the shares nor an expected public key can verify", async () => {
@@ -193,8 +194,8 @@ describe("LocalEnclave", () => {
       return Uint8Array.from({ length: 32 }, (_, index) => index);
     });
 
-    await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toThrow(
-      "Derived encryption public key does not match expectedUserEncryptionPublicKey",
+    await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toBeInstanceOf(
+      EncryptionKeyMismatchError,
     );
   });
 
