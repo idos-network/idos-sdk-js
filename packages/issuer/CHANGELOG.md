@@ -1,5 +1,7 @@
 # @idos-network/issuer
 
+## 5.0.5
+
 ## 5.0.4
 
 ### Patch Changes

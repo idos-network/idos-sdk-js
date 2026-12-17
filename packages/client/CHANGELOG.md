@@ -1,5 +1,12 @@
 # @idos-network/client
 
+## 5.0.5
+
+### Patch Changes
+
+- Updated dependencies [087ae3a]
+  - @idos-network/enclave@3.1.0
+
 ## 5.0.4
 
 ### Patch Changes
