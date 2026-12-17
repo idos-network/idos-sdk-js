@@ -62,7 +62,7 @@
     "tsdown": "catalog:build",
     "tweetnacl": "catalog:core",
     "typescript": "catalog:build",
-    "uuid": "^11.1.0",
+    "uuid": "^14.0.0",
     "vitest": "catalog:testing"
   },
   "engines": {
