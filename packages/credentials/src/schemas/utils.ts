@@ -55,7 +55,11 @@ export function Section(type: () => Ctor<object>, prefix?: string): PropertyDeco
       ...((Reflect.getMetadata(SECTIONS, target.constructor) as SectionMeta[] | undefined) ?? []),
     ];
 
-    sections.push({ property, prefix: prefix ?? property, type });
+    // A subclass redeclaring an inherited section (with a subclassed type) replaces it.
+    const index = sections.findIndex((section) => section.property === property);
+    const meta = { property, prefix: prefix ?? property, type };
+    if (index === -1) sections.push(meta);
+    else sections[index] = meta;
     Reflect.defineMetadata(SECTIONS, sections, target.constructor);
 
     Type(type)(target, propertyKey);

@@ -1,5 +1,28 @@
 # @idos-network/issuer
 
+## 5.0.5
+
+## 5.0.4
+
+### Patch Changes
+
+- Updated dependencies [4ad41ea]
+- Updated dependencies [5d90439]
+  - @idos-network/credentials@4.4.0
+
+## 5.0.3
+
+### Patch Changes
+
+- aa1a75a: Drop dependencies the packages never import: `zod` from credentials and enclave, `@idos-network/kwil-js` from issuer, `tiny-invariant` from utils.
+- aa1a75a: Raise dependencies
+- Updated dependencies [14edd01]
+- Updated dependencies [aa1a75a]
+- Updated dependencies [aa1a75a]
+  - @idos-network/credentials@4.3.0
+  - @idos-network/utils@3.3.1
+  - @idos-network/kwil-infra@5.1.1
+
 ## 5.0.2
 
 ### Patch Changes

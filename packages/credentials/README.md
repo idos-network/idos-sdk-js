@@ -25,12 +25,22 @@ which builds the package first because it reflects over `dist`:
 pnpm --filter @idos-network/credentials generate:schemas
 ```
 
-Generated contexts are loaded by URL in issued credentials, for example:
+Generated contexts are loaded by URL in issued credentials. GitHub Pages publishes
+every file in `assets` under `https://idos-network.github.io/idos-sdk-js/credentials/`,
+and `https://ns.idos.network/credentials/<file>` serves the same file. KYC v4,
+EDD v2, Selfie v1 and later versions name all their idOS contexts, envelopes included, under
+the idOS URL, so the files can move to another host without changing any credential.
+Older versions keep the GitHub Pages URLs they were issued with:
 
 ```text
-https://idos-network.github.io/idos-sdk-js/credentials/idos-credentials-v2.json
-https://idos-network.github.io/idos-sdk-js/credentials/idos-credential-subject-v3.json
+KYC v4: https://ns.idos.network/credentials/idos-credentials-v2.json
+        https://ns.idos.network/credentials/idos-credential-subject-v4.json
+KYC v3: https://idos-network.github.io/idos-sdk-js/credentials/idos-credentials-v2.json
+        https://idos-network.github.io/idos-sdk-js/credentials/idos-credential-subject-v3.json
 ```
+
+Verifying with this package never fetches a context: the document loader in
+`src/utils/loader.ts` maps each URL to its file in `assets`.
 
 ## Naming and versioning
 
@@ -43,15 +53,40 @@ time. The package exports explicit versioned classes from
 | `VerifiableCredentialKycV1`    | `idos-credential-subject-v1.json`         |
 | `VerifiableCredentialKycV2`    | `idos-credential-subject-v2.json`         |
 | `VerifiableCredentialKycV3`    | `idos-credential-subject-v3.json`         |
+| `VerifiableCredentialKycV4`    | `idos-credential-subject-v4.json`         |
 | `VerifiableCredentialFaceIdV1` | `idos-credential-subject-face-id-v1.json` |
 | `VerifiableCredentialEddV1`    | `idos-credential-subject-edd-v1.json`     |
+| `VerifiableCredentialEddV2`    | `idos-credential-subject-edd-v2.json`     |
+| `VerifiableCredentialSelfieV1` | `idos-credential-subject-selfie-v1.json`  |
 
 Use explicit versioned classes when reading stored credentials with long-lived
 compatibility requirements. Use the latest version when creating new credentials.
 
+KYC v4 and EDD v2 carry the same fields as KYC v3 and EDD v1, plus KYC v4's
+`person.taxIdSource` (`"MANUAL"` or `"DATABASE"`). Their subject
+contexts give every field an explicit, stable IRI in the
+`https://ns.idos.network/credentials#` namespace. Issue new credentials as KYC v4 or
+EDD v2. `VerifiableCredentialKycV4` extends `VerifiableCredentialKycV3`, so
+code written against v3 accepts it. Code that treats the versions differently must
+check `VerifiableCredentialKycV4` first, since a v4 credential is also an instance of v3.
+Selfie v1 uses the same per-field IRIs for its `biometric` fields as KYC v4.
+
+The generator also writes `assets/idos-vocab.xml`, an RDF/XML (RDFS) document that
+lists every term in that namespace with its datatype. It is published next to the
+contexts as documentation; verifying a credential never loads it.
+
+Published contexts are signed into issued credentials. Never change an existing
+term's definition or a context directive; add a new context version instead.
+`src/verifier/published-contexts.json` records every published context and
+vocabulary term, and `published-contexts.test.ts` fails if a file differs from it.
+The record is append-only: a new term in KYC v4, EDD v2 or Selfie v1 is added to it in
+the same change, and a new context file gets its own entry. Contexts whose terms map to
+datatypes (KYC v1–v3, EDD v1, the envelopes) are closed: don't add terms to them.
+
 ```typescript
-import { VerifiableCredentialKycV3 } from "@idos-network/credentials/schemas";
 import type { VerifiableCredential } from "@idos-network/credentials/types";
+
+import { VerifiableCredentialKycV4 } from "@idos-network/credentials/schemas";
 ```
 
 ## Verifiable credentials
@@ -135,18 +170,19 @@ const trustedIssuer = {
 ## Build a KYC credential
 
 Each section is validated as it is added, and `issue()` builds and signs the full
-verifiable credential. For KYC v3, `level` and `kycLevel` can be omitted from the
+verifiable credential. For KYC v3 and v4, `level` and `kycLevel` can be omitted from the
 envelope: they are derived from the subject data during `serializeSubject()` /
 `issue()`. `expirationDate` is derived only when `subject.idDocument.dateOfExpiry`
 exists; otherwise it remains absent.
 
 ```typescript
-import { VerifiableCredentialKycV3 } from "@idos-network/credentials/schemas";
 import type { AvailableIssuerType, VerifiableCredential } from "@idos-network/credentials/types";
+
+import { VerifiableCredentialKycV4 } from "@idos-network/credentials/schemas";
 
 const id = "z6MkszZtxCmA2Ce4vUV132PCuLQmwnaDD5mw2L23fGNnsiX3";
 
-const kycCredential = new VerifiableCredentialKycV3()
+const kycCredential = new VerifiableCredentialKycV4()
   .setEnvelope({
     id: `${issuer}/credentials/${id}`,
     issued: new Date("2022-01-01"),
@@ -207,6 +243,38 @@ const issuedFaceIdCredential = await faceIdCredential.issue(key);
 // issuedFaceIdCredential.level === "human", derived rather than set
 ```
 
+## Build a selfie credential
+
+`VerifiableCredentialSelfieV1` holds a selfie and nothing else, for example one retaken
+in a step-up check. It is not an identity credential: it has no person, no ID document
+and no other section, and it makes no identity claim. Its `biometric` section has the
+same fields as KYC v3's.
+
+Its public notes have `type: "selfie"` and a `liveness` claim, never `identity`. Its level
+is `unverified`, or `unverified+liveness` when `source` is `"LIVENESS"`, so a request
+for `basic` or `plus` never matches it. It has no `kycLevel`, and `checkValidity()`
+rejects one set on the envelope.
+
+```typescript
+import { VerifiableCredentialSelfieV1 } from "@idos-network/credentials/schemas";
+
+const selfieCredential = new VerifiableCredentialSelfieV1()
+  .setEnvelope({ id: `${issuer}/credentials/${id}`, issued: new Date("2022-01-01") })
+  .setSubject({ id: `uuid:${id}` })
+  .addSection("biometric", {
+    selfieFile: Buffer.from("Selfie"),
+    selfieFileType: "image/jpeg",
+    source: "LIVENESS",
+    provider: "FaceTec",
+    selfieFileName: "selfie.jpg",
+  });
+
+selfieCredential.publicNotes();
+// { type: "selfie", level: "unverified+liveness", claims: { liveness: "LIVENESS" } }
+
+const issuedSelfieCredential = await selfieCredential.issue(key);
+```
+
 ## Serialize and deserialize
 
 Use `serializeSubject()` when you need the flat credential subject. Use
@@ -214,13 +282,13 @@ Use `serializeSubject()` when you need the flat credential subject. Use
 access to its fields.
 
 ```typescript
-import { VerifiableCredentialKycV3 } from "@idos-network/credentials/schemas";
+import { VerifiableCredentialKycV4 } from "@idos-network/credentials/schemas";
 
 const flatSubject = kycCredential.serializeSubject();
 // Dates -> ISO strings, Buffers -> base85, sections -> prefixed keys
 // e.g. person.firstName -> personFirstName
 
-const roundTrip = new VerifiableCredentialKycV3();
+const roundTrip = new VerifiableCredentialKycV4();
 await roundTrip.deserialize(credential);
 
 console.log(roundTrip.envelope.id);
@@ -237,7 +305,21 @@ the lenient half — the credential's own W3C fields (`proof`, `issuanceDate`,
 ## Verify a credential
 
 `verifyCredential` checks a credential against a list of trusted issuers. It
-returns as soon as one issuer verifies the credential successfully.
+returns as soon as one issuer verifies the credential successfully. A credential
+whose `@context` is not made only of absolute URLs is reported as not verified:
+the proof covers the RDF graph, and an embedded context could map the JSON fields
+onto that graph differently.
+
+A verified credential is not yet safe to read. Always read it through
+`parseCredential()` (next section), which checks the subject context and the
+fields, never from the raw JSON.
+
+Only KYC v4, EDD v2 and Selfie v1 bind every value to its field name. In KYC v1–v3 and EDD v1,
+fields of the same datatype share one predicate, so the proof covers their values
+but not which field holds which value. Before a decision that depends on a
+specific field of such a credential (a country, a screening result), trust it only
+when the issuer wrote the copy you read: the shared credential's `inserter_type` is
+`dwg` or `mm_operator`, not `user`. Otherwise require a KYC v4 or EDD v2 credential.
 
 ```javascript
 import { verifyCredential } from "@idos-network/credentials/verifier";
@@ -264,15 +346,21 @@ callers can handle unsupported versions explicitly.
 
 Parsing does **not** verify the signature — the result reflects whatever was in the
 input, signed or forged. For untrusted input call `verifyCredential()` first, and
-only parse once it reports verified.
+only parse once it reports verified. Use both: verifying alone doesn't check which
+context the JSON fields were read with, and parsing alone doesn't check the proof.
 
 ```typescript
 import { parseCredential } from "@idos-network/credentials/parser";
 import { VerifiableCredentialKycV3 } from "@idos-network/credentials/schemas";
+import { verifyCredential } from "@idos-network/credentials/verifier";
+
+const [verified] = await verifyCredential(credential, allowedIssuers);
+if (!verified) throw new Error("Credential is not verified");
 
 const parsed = await parseCredential(credential);
 
 if (parsed instanceof VerifiableCredentialKycV3) {
+  // KYC v3 and v4: v4 extends v3
   console.log(parsed.subject.person?.firstName);
   console.log(parsed.level());
 }
@@ -280,7 +368,7 @@ if (parsed instanceof VerifiableCredentialKycV3) {
 
 ## Derive a level
 
-For KYC v3, call `level()` to derive the string level from structured subject data:
+For KYC v3 and v4, call `level()` to derive the string level from structured subject data:
 a verified address proof yields `plus`, and optional addons include `liveness`,
 `email`, `phoneNumber`, `edd`, `sow`, `screening`, and `onboarding`. An email or
 phone number with `emailSource` / `phoneNumberSource` set to `"MANUAL"` (typed in,
@@ -297,9 +385,9 @@ questionnaire is always filled in by the person, yet it still adds its addon.
 [Match claims](#match-claims).
 
 ```javascript
-import { VerifiableCredentialKycV3 } from "@idos-network/credentials/schemas";
+import { VerifiableCredentialKycV4 } from "@idos-network/credentials/schemas";
 
-const kycCredential = new VerifiableCredentialKycV3()
+const kycCredential = new VerifiableCredentialKycV4()
   .setSubject({ id: "uuid:1234" })
   .addSection("person", {
     firstName: "John",
@@ -341,6 +429,9 @@ obtained. The keys are `identity`, `address` and the level addons (`liveness`, `
 `onboarding` (a questionnaire the person fills in), `biometric.source` (`"LIVENESS"` or
 `"SELFIE"`, a plain photo) for `liveness`, and `"VERIFIED"` for `identity`.
 Unlike the level, claims include self-attested (`"MANUAL"`) data.
+A selfie credential's public notes carry only `liveness`, so a requirement of
+`liveness` alone matches it too; require `identity` as well, or `type: "kyc"` through
+`publicNotesConstraint`, when you need a KYC credential.
 
 `matchClaims` checks that every required claim is present with one of its accepted
 sources. Credentials issued before `claims` existed only have a level, so their claims

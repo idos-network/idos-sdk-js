@@ -1,5 +1,26 @@
 # @idos-network/credentials
 
+## 4.4.0
+
+### Minor Changes
+
+- 4ad41ea: Add `VerifiableCredentialSelfieV1`, a credential for a selfie alone: a `biometric` section with KYC v4's per-field IRIs, under its own subject context at `https://ns.idos.network/credentials/idos-credential-subject-selfie-v1.json`. It is not an identity credential: its public notes have `type: "selfie"` and a `liveness` claim but no `identity` claim, and its level (`unverified` or `unverified+liveness`) never matches a `basic` or `plus` request.
+- 5d90439: Add an optional `person.taxIdSource` (`MANUAL` or `DATABASE`) to KYC v4: where the TIN came from.
+
+## 4.3.0
+
+### Minor Changes
+
+- 14edd01: Add `VerifiableCredentialKycV4` and `VerifiableCredentialEddV2`, with the same fields as KYC v3 and EDD v1 under subject contexts that give every field an explicit IRI. Issue new credentials with them. KYC v4 subject dates are typed `xsd:dateTime`, matching the timestamps they carry. The terms are listed in a generated vocabulary document, `assets/idos-vocab.xml`. KYC v4 and EDD v2 name their contexts, envelopes included, under `https://ns.idos.network/credentials/`, which serves the same files as the GitHub Pages URLs older versions keep. `verifyCredential` now reports a credential as not verified when any `@context` in it is not an absolute URL: an embedded context could map the JSON fields onto the signed graph differently. Read verified credentials with `parseCredential`.
+
+### Patch Changes
+
+- aa1a75a: Drop dependencies the packages never import: `zod` from credentials and enclave, `@idos-network/kwil-js` from issuer, `tiny-invariant` from utils.
+- aa1a75a: Raise dependencies
+- Updated dependencies [aa1a75a]
+- Updated dependencies [aa1a75a]
+  - @idos-network/utils@3.3.1
+
 ## 4.2.0
 
 ### Minor Changes

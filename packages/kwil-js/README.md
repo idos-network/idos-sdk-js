@@ -28,8 +28,8 @@ Configure your `NodeKwil` or `WebKwil` class by providing the required configura
 ### Browser
 
 ```javascript
-import { BrowserProvider } from "ethers";
 import { WebKwil } from "@idos-network/kwil-js";
+import { BrowserProvider } from "ethers";
 
 // to be used for funding and signing transactions
 const provider = new BrowserProvider(window.ethereum);
@@ -43,8 +43,8 @@ const kwil = new WebKwil({
 ### NodeJS
 
 ```javascript
-import { Wallet } from "ethers";
 import { NodeKwil } from "@idos-network/kwil-js";
+import { Wallet } from "ethers";
 
 // to be used for signing transactions
 // instead of a provider, nodeJS requires a wallet
@@ -289,8 +289,8 @@ Currently, Kwil supports two signature types:
 To use an ED25519 signature:
 
 ```javascript
-import nacl from "tweetnacl";
 import { KwilSigner } from "@idos-network/kwil-js";
+import nacl from "tweetnacl";
 
 // create keypair and signer
 const keys = nacl.sign.keyPair();

@@ -22,6 +22,7 @@ checksummed
 chunker
 ciphertext
 codegen
+coderabbitai
 CPRA
 createusertest
 creit
@@ -108,6 +109,7 @@ pstn
 publint
 qrcode
 rawstatement
+rdfs
 Reown
 resreq
 Revalidator

@@ -42,6 +42,9 @@ export type SourceOfWealthSource = (typeof SourceOfWealthSources)[number];
 export const SourceOfFundsSources = ["MANUAL", "VERIFIED"] as const;
 export type SourceOfFundsSource = (typeof SourceOfFundsSources)[number];
 
+export const TaxIdSources = ["MANUAL", "DATABASE"] as const;
+export type TaxIdSource = (typeof TaxIdSources)[number];
+
 export const BiometricSources = ["LIVENESS", "SELFIE"] as const;
 export type BiometricSource = (typeof BiometricSources)[number];
 

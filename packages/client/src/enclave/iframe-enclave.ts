@@ -62,6 +62,14 @@ export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
     throw new Error("Embedding pages cannot reset enclave storage");
   }
 
+  /**
+   * Logs this page out of the enclave: the iframe drops this origin's grant, so the next key use
+   * asks the user again. The stored profile stays, because other sites share it.
+   */
+  async forgetParentOrigin(): Promise<void> {
+    await this.requestToEnclave("forgetParentOrigin");
+  }
+
   /** @override parent method to call iframe */
   async reconfigure(options: Omit<IframeEnclaveOptions, "container" | "url"> = {}): Promise<void> {
     super.reconfigure(options);

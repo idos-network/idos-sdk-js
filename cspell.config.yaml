@@ -32,7 +32,5 @@ ignorePaths:
   - "**/tsconfig.tsbuildinfo"
   - "**/playwright-report/**"
   - "apps/facesign-enclave/public/facetec/**"
-  - "apps/idos-data-dashboard/src/generated/**"
-  - "apps/idos-data-dashboard/prisma/**"
   - "**/coverage/*.json"
   - "packages/kwil-js/CHANGELOG.md"

@@ -106,6 +106,12 @@ export class PayloadTx<T extends EnvironmentType> {
       (fieldName: string) => `${fieldName} is required to build a transaction.`,
     );
 
+    // The signature covers the chain ID. Signed with an empty one, the tx would
+    // be bound to no network and valid on any chain (IDOS-114); nodes reject it.
+    if (chainId === "") {
+      throw new Error("chainId is required to build a transaction.");
+    }
+
     // create transaction payload for estimating cost. Set the Tx bytes type to base64 encoded because we need to make GRPC estimate cost request.
     const preEstTxn = Txn.create<BytesEncodingStatus.BASE64_ENCODED>((tx) => {
       // Encode the payload depending on the payload type

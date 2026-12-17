@@ -1,5 +1,11 @@
 # @idos-network/instrumentation
 
+## 3.1.1
+
+### Patch Changes
+
+- aa1a75a: Raise dependencies
+
 ## 3.1.0
 
 ### Minor Changes
