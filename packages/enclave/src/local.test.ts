@@ -92,6 +92,11 @@ class MPCDownloadTestEnclave extends LocalEnclave {
     } as const;
   }
 
+  // A subclass call that passes neither the user nor the expected key.
+  ensureMPCPasswordWithoutArguments() {
+    return this.ensureMPCPassword();
+  }
+
   protected async downloadSecret() {
     await this.onDownload();
     return { status: "ok", secret: Buffer.from("super-secret"), verified: this.verified };
@@ -219,6 +224,25 @@ describe("LocalEnclave", () => {
     await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toThrow(
       "Too few MPC shares to verify the secret",
     );
+  });
+
+  it("refuses an MPC password from too few shares when a subclass passes no expected key", async () => {
+    // The configured key would match, but it is not read: the caller has to pass it.
+    const secretKey = Uint8Array.from({ length: 32 }, (_, index) => index);
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+      expectedUserEncryptionPublicKey: base64Encode(
+        tweetnacl.box.keyPair.fromSecretKey(secretKey).publicKey,
+      ),
+    } as LocalEnclaveOptions);
+
+    await expect(enclave.ensureMPCPasswordWithoutArguments()).rejects.toThrow(
+      "Too few MPC shares to verify the secret",
+    );
+    enclave.verified = true;
+    await expect(enclave.ensureMPCPasswordWithoutArguments()).resolves.toBe("super-secret");
   });
 
   it("accepts an MPC password the shares verified, without an expected public key", async () => {

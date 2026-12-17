@@ -494,14 +494,14 @@ export class LocalEnclave<
 
   /**
    * @param userId - The user the unlock is for.
-   * @param expectedPublicKey - The key the unlock checks the derived key against, or undefined
-   * if it has none. The caller reads it once, with userId, and passes the same value to
-   * createEncryptionProfileFromPassword. Both are required, so neither is read here from the
-   * options, which the parent can change while the unlock runs.
+   * @param expectedPublicKey - The key the unlock checks the derived key against. The caller reads
+   * it once, with userId, and passes the same value to createEncryptionProfileFromPassword. It is
+   * never read here from the options, which the parent can change while the unlock runs: without
+   * it, a password from too few shares is refused.
    */
   protected async ensureMPCPassword(
-    userId: string,
-    expectedPublicKey: string | undefined,
+    userId: string = this.userId,
+    expectedPublicKey?: string,
   ): Promise<string> {
     if (this.options?.mode !== "new") {
       const {
