@@ -1,5 +1,12 @@
 # @idos-network/credentials
 
+## 4.4.0
+
+### Minor Changes
+
+- 4ad41ea: Add `VerifiableCredentialSelfieV1`, a credential for a selfie alone: a `biometric` section with KYC v4's per-field IRIs, under its own subject context at `https://ns.idos.network/credentials/idos-credential-subject-selfie-v1.json`. It is not an identity credential: its public notes have `type: "selfie"` and a `liveness` claim but no `identity` claim, and its level (`unverified` or `unverified+liveness`) never matches a `basic` or `plus` request.
+- 5d90439: Add an optional `person.taxIdSource` (`MANUAL` or `DATABASE`) to KYC v4: where the TIN came from.
+
 ## 4.3.0
 
 ### Minor Changes
