@@ -29,6 +29,9 @@ export const selectHasAccount = (snapshot: DashboardSnapshot): boolean =>
 export const selectIsNoProfile = (snapshot: DashboardSnapshot): boolean =>
   snapshot.matches("noProfile");
 
+export const selectIsKeyReset = (snapshot: DashboardSnapshot): boolean =>
+  snapshot.matches("keyReset");
+
 export const selectIsError = (snapshot: DashboardSnapshot): boolean => snapshot.matches("error");
 
 export const selectIsDisconnecting = (snapshot: DashboardSnapshot): boolean =>

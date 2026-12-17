@@ -138,6 +138,17 @@ export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
     }
   }
 
+  /** @override parent method to call iframe */
+  async resetUserEncryptionProfile(): Promise<PublicEncryptionProfile> {
+    this.showEnclave();
+
+    try {
+      return await this.requestToEnclave("resetUserEncryptionProfile");
+    } finally {
+      this.hideEnclave();
+    }
+  }
+
   async addAddressMessageToSign(
     address: string,
     publicKey: string | undefined,

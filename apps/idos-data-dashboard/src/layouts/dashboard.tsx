@@ -14,6 +14,7 @@ import {
 import { Fragment, lazy, Suspense, useEffect } from "react";
 import { Link, Outlet, useLocation, useMatches, useNavigation } from "react-router";
 
+import { CredentialCleanup } from "@/components/key-reset/credential-cleanup";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -26,7 +27,11 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import useDisclosure from "@/hooks/use-disclosure";
 import { cn } from "@/lib/utils";
 import { useActorRef, useSelector } from "@/machines/dashboard/provider";
-import { selectWalletAddress, selectWalletType } from "@/machines/dashboard/selectors";
+import {
+  selectLoggedInClient,
+  selectWalletAddress,
+  selectWalletType,
+} from "@/machines/dashboard/selectors";
 
 const MobileNav = lazy(() => import("@/components/mobile-nav"));
 
@@ -281,6 +286,11 @@ function NavigationProgress() {
   );
 }
 
+function CredentialCleanupForProfile() {
+  const client = useSelector(selectLoggedInClient);
+  return client ? <CredentialCleanup key={client.user.id} /> : null;
+}
+
 export default function DashboardLayout() {
   const { isOpen, onOpen, onClose } = useDisclosure();
   const location = useLocation();
@@ -341,6 +351,7 @@ export default function DashboardLayout() {
         </div>
         <Outlet />
       </div>
+      <CredentialCleanupForProfile />
       {isOpen && (
         <Suspense>
           <MobileNav isOpen={isOpen} onOpen={onOpen} onClose={onClose} />

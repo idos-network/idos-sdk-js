@@ -11,6 +11,9 @@ export default [
       ...prefix("api", [
         route("profile", "routes/api/profile.ts"),
         route("session", "routes/api/session.ts"),
+        route("wallet-sign-in", "routes/api/wallet-sign-in.ts"),
+        route("key-reset", "routes/api/key-reset.ts"),
+        route("credential-restore", "routes/api/credential-restore.ts"),
       ]),
     ]),
   ]),

@@ -1143,6 +1143,15 @@ export type {
 
 export { signNearMessage, toDelegatedWriteGrantBaseParams };
 
+// The enclave reports a profile whose key has to be set up again with these errors.
+export {
+  ENCRYPTION_KEY_MISMATCH_MESSAGE,
+  ENCRYPTION_KEY_NOT_STORED_MESSAGE,
+  EncryptionKeyMismatchError,
+  EncryptionKeyNotStoredError,
+  isEncryptionKeyResetError,
+} from "@idos-network/enclave";
+
 export function createIDOSClient(params: {
   nodeUrl: string;
   /**
