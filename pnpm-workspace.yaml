@@ -102,7 +102,7 @@ catalogs:
     "blockstore-core": "^7.0.1"
     "borsh": "^2.0.0"
     "bs58": "^6.0.0"
-    "es-toolkit": "^1.50.0"
+    "es-toolkit": "^1.53.1"
     "ipfs-unixfs-importer": "^17.1.1"
 
   xrp:
