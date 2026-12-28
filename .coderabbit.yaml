@@ -79,6 +79,8 @@ reviews:
           already used by issued credentials: changing an existing IRI or term definition breaks
           verification of credentials already in idOS. New fields or meanings need a new
           schema/context version (e.g. KycV4), not an edit of the old one
+        - Removing a context file from assets/, or its entry from published-contexts.json, breaks
+          every credential that names it, even when both go in the same change: flag it
         - The verifier must reject unknown or remote contexts it has not pinned
         - Tests cover both accepted and rejected credentials
 

@@ -101,7 +101,7 @@ export default function AppLayout() {
               </h1>
               <p className="text-muted-foreground text-base leading-7 text-pretty">
                 Your wallet is connected, but it does not have an idOS account yet. Create one to
-                continue to the dashboard and start working with your data and developer tools.
+                continue to the dashboard and start working with your data.
               </p>
             </div>
 

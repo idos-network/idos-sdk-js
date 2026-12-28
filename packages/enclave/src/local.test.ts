@@ -80,6 +80,29 @@ class MPCTestEnclave extends LocalEnclave {
   }
 }
 
+// Keeps the real ensureMPCPassword; only the download from the engines is stubbed.
+class MPCDownloadTestEnclave extends LocalEnclave {
+  verified = false;
+  // Runs while the shares download, before the secret comes back.
+  onDownload: () => Promise<void> = async () => {};
+
+  async getPasswordContext() {
+    return {
+      encryptionPasswordStore: "mpc",
+    } as const;
+  }
+
+  // A subclass call that passes neither the user nor the expected key.
+  ensureMPCPasswordWithoutArguments() {
+    return this.ensureMPCPassword();
+  }
+
+  protected async downloadSecret() {
+    await this.onDownload();
+    return { status: "ok", secret: Buffer.from("super-secret"), verified: this.verified };
+  }
+}
+
 describe("LocalEnclave", () => {
   const userId = "9f51b3b2-4cbe-4c2b-8ea3-0b0c1b2f1a11";
 
@@ -130,6 +153,110 @@ describe("LocalEnclave", () => {
     await expect(enclave.getPrivateEncryptionProfile()).rejects.toThrow(
       "Derived encryption public key does not match expectedUserEncryptionPublicKey",
     );
+  });
+
+  it("refuses an MPC password that neither the shares nor an expected public key can verify", async () => {
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+    } as LocalEnclaveOptions);
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toThrow(
+      "Too few MPC shares to verify the secret",
+    );
+  });
+
+  it("accepts an MPC password from too few shares once its key matches the expected one", async () => {
+    // keyDerivation is mocked above to return the bytes 0..31.
+    const secretKey = Uint8Array.from({ length: 32 }, (_, index) => index);
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+      expectedUserEncryptionPublicKey: base64Encode(
+        tweetnacl.box.keyPair.fromSecretKey(secretKey).publicKey,
+      ),
+    } as LocalEnclaveOptions);
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).resolves.toMatchObject({
+      userId,
+      encryptionPasswordStore: "mpc",
+    });
+  });
+
+  it("checks an MPC password from too few shares even if the parent drops the expected key", async () => {
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+      expectedUserEncryptionPublicKey: base64Encode(new Uint8Array(32).fill(1)),
+    } as LocalEnclaveOptions);
+    // The parent clears the key while the password's key is derived.
+    vi.mocked(keyDerivation).mockImplementationOnce(async () => {
+      await enclave.reconfigure({ expectedUserEncryptionPublicKey: undefined });
+      return Uint8Array.from({ length: 32 }, (_, index) => index);
+    });
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toThrow(
+      "Derived encryption public key does not match expectedUserEncryptionPublicKey",
+    );
+  });
+
+  it("checks an MPC password from too few shares against the key read when the unlock starts", async () => {
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+    } as LocalEnclaveOptions);
+    // The unlock starts without a key. The parent sets one while the prompt is open,
+    // then clears it again while the shares download.
+    vi.spyOn(enclave, "getPasswordContext").mockImplementationOnce(async () => {
+      await enclave.reconfigure({
+        expectedUserEncryptionPublicKey: base64Encode(new Uint8Array(32).fill(1)),
+      });
+      return { encryptionPasswordStore: "mpc" } as const;
+    });
+    enclave.onDownload = async () => {
+      await enclave.reconfigure({ expectedUserEncryptionPublicKey: undefined });
+    };
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).rejects.toThrow(
+      "Too few MPC shares to verify the secret",
+    );
+  });
+
+  it("refuses an MPC password from too few shares when a subclass passes no expected key", async () => {
+    // The configured key would match, but it is not read: the caller has to pass it.
+    const secretKey = Uint8Array.from({ length: 32 }, (_, index) => index);
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+      expectedUserEncryptionPublicKey: base64Encode(
+        tweetnacl.box.keyPair.fromSecretKey(secretKey).publicKey,
+      ),
+    } as LocalEnclaveOptions);
+
+    await expect(enclave.ensureMPCPasswordWithoutArguments()).rejects.toThrow(
+      "Too few MPC shares to verify the secret",
+    );
+    enclave.verified = true;
+    await expect(enclave.ensureMPCPasswordWithoutArguments()).resolves.toBe("super-secret");
+  });
+
+  it("accepts an MPC password the shares verified, without an expected public key", async () => {
+    const enclave = new MPCDownloadTestEnclave({
+      userId,
+      store: new MemoryStore(),
+      mode: "existing",
+    } as LocalEnclaveOptions);
+    enclave.verified = true;
+
+    await expect(enclave.getPrivateEncryptionProfile(true)).resolves.toMatchObject({
+      userId,
+      encryptionPasswordStore: "mpc",
+    });
   });
 
   it("requires origin authorization after deriving a key and keeps the profile if denied", async () => {

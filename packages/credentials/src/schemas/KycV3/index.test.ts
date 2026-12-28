@@ -6,6 +6,7 @@ import type { VerifiableCredential } from "../../types";
 import { KycV3 } from ".";
 import { matchClaims } from "../../utils";
 import { registerTransliteration } from "../../utils/transliterate";
+import { KycV4 } from "../KycV4";
 
 /** A credential with the required sections filled in, ready to be extended per test. */
 function basicCredential(): KycV3 {
@@ -118,6 +119,47 @@ describe("KycV3 validity", () => {
       email: "MANUAL",
       phoneNumber: "VERIFIED",
     });
+  });
+
+  it("rejects taxIdSource in v3, whose context is closed", () => {
+    expect(() =>
+      new KycV3().addSection("person", {
+        firstName: "John",
+        nationality: "US",
+        dateOfBirth: new Date("1990-01-01"),
+        taxIdSource: "DATABASE",
+      } as never),
+    ).toThrow(/Unexpected person fields: taxIdSource/);
+  });
+
+  it("validates and round-trips taxIdSource in v4", async () => {
+    const person = {
+      firstName: "John",
+      nationality: "US",
+      dateOfBirth: new Date("1990-01-01"),
+      taxIdNumber: "123-45-6789",
+      taxIdIssuingCountry: "US",
+    };
+
+    expect(() =>
+      new KycV4().addSection("person", { ...person, taxIdSource: "GPS" as never }),
+    ).toThrow();
+
+    const credential = new KycV4()
+      .setEnvelope({
+        id: "https://issuer.example/credentials/123",
+        issued: new Date("2022-01-01"),
+        approvedAt: new Date("2022-01-02"),
+      })
+      .setSubject({ id: "uuid:abc" })
+      .addSection("person", { ...person, taxIdSource: "DATABASE" });
+
+    const serialized = credential.serializeSubject();
+    expect(serialized).toMatchObject({ personTaxIdSource: "DATABASE" });
+
+    const roundTrip = new KycV4();
+    await roundTrip.deserialize(serializedCredential(serialized));
+    expect(roundTrip.subject.person?.taxIdSource).toBe("DATABASE");
   });
 
   it("leaves a SELFIE without a liveness check out of the level", () => {

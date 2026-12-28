@@ -41,7 +41,18 @@ export const CONFIGS: Record<EnvironmentName, EnclaveConfig> = {
       contractAddress: "02b4a0a1bf8dd39b05f9082d60e992e7c455e1f957",
       numMalicious: 2,
       numNodes: 6,
-      numToReconstruct: 4,
+      // Any 3 shares rebuild a password. With only 3, an altered share goes unnoticed, so the
+      // enclave then accepts the password only if its key matches the profile's public key.
+      // With 4 active engines, one can be down.
+      numToReconstruct: 3,
+      // Engines that no longer serve the contract, one per operator. They keep their places in
+      // its node list, so every other share keeps its x-coordinate, but get no requests.
+      retiredNodes: [
+        // cspell:disable-next-line
+        "00643403375692b3749b9908b0058f3266f983f6be", // douglas.nodes.idos.network
+        // cspell:disable-next-line
+        "00d0e546e46d6cfa7f3fdaa14ec813560dfe190b6d", // barbara.nodes.fractal.id
+      ],
     },
   },
   playground: {
@@ -52,7 +63,14 @@ export const CONFIGS: Record<EnvironmentName, EnclaveConfig> = {
       contractAddress: "0223996d84146dbf310dd52a0e1d103e91bb8402b3",
       numMalicious: 2,
       numNodes: 6,
-      numToReconstruct: 4,
+      // Same layout as production, so a change to it can be tried here first.
+      numToReconstruct: 3,
+      retiredNodes: [
+        // cspell:disable-next-line
+        "00b2ae44f10903f3a93f1e6ba72aee673591cf177e", // douglas.nodes.playground.idos.network
+        // cspell:disable-next-line
+        "00a748a4a5db26d37cce3a7d16eadb4bf51d1aefbe", // barbara.nodes.sandbox.fractal.id
+      ],
     },
   },
   staging: {

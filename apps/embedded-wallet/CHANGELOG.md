@@ -1,5 +1,16 @@
 # embedded-wallet
 
+## 0.4.14
+
+### Patch Changes
+
+- 13fa168: Drop facesign connector
+- aa1a75a: Raise dependencies
+- Updated dependencies [aa1a75a]
+- Updated dependencies [aa1a75a]
+  - @idos-network/utils@3.3.1
+  - @idos-network/kwil-infra@5.1.1
+
 ## 0.4.13
 
 ### Patch Changes

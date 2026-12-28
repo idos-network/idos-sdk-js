@@ -29,6 +29,11 @@
       "groupSlug": "gh-all-dependencies",
       "labels": ["dependencies", "github-actions"],
       "matchPackageNames": ["*"]
+    },
+    {
+      "description": "Hold @reown/appkit at 1.7.20 until https://github.com/reown-com/appkit/issues/5481 is solved for us (see pnpm-workspace.yaml).",
+      "matchPackageNames": ["@reown/appkit", "@reown/appkit-adapter-wagmi"],
+      "allowedVersions": "<=1.7.20"
     }
   ]
 }

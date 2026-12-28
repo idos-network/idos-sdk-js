@@ -6,12 +6,15 @@ import { EnvelopeV2 } from "../Envelope";
 import { VerifiableCredentialBase } from "../VerifiableCredential";
 import { Subject } from "./Subject";
 
-export class KycV3 extends VerifiableCredentialBase<EnvelopeV2, Subject> {
+export class KycV3<TSubject extends Subject = Subject> extends VerifiableCredentialBase<
+  EnvelopeV2,
+  TSubject
+> {
   static readonly envelopeContext: string = CONTEXT_IDOS_CREDENTIAL_V2;
   static readonly subjectContext: string = CONTEXT_IDOS_CREDENTIAL_V3_SUBJECT;
 
-  constructor() {
-    super(EnvelopeV2, Subject);
+  constructor(subjectClass: new () => TSubject = Subject as new () => TSubject) {
+    super(EnvelopeV2, subjectClass);
   }
 
   override level(): string {

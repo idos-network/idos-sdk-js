@@ -14,7 +14,6 @@ export const commonEnvSchema = z.object({
   STELLAR_NETWORK: z.enum(["testnet", "public"]),
   NEAR_NETWORK: z.enum(["testnet", "mainnet"]),
   SENTRY_DSN: z.string().optional(),
-  DEVELOPER_CONSOLE_IDOS_NODE_URL: z.string(),
   SENTRY_RELEASE: z.string().optional(),
   SENTRY_ENVIRONMENT: z.string().optional(),
 });

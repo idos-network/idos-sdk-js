@@ -83,33 +83,17 @@ Both apps must run over HTTPS (handled automatically by `mkcert`).
 | `VITE_IDOS_NEAR_DEFAULT_CONTRACT_ID` | Yes      | NEAR contract ID for the idOS access grants contract.        |
 | `VITE_EMBEDDED_WALLET_APP_URLS`      | Yes      | Comma-separated URLs for the embedded wallet add flow popup. |
 | `VITE_FACESIGN_ENCLAVE_URL`          | No       | URL of the FaceSign enclave for biometric authentication.    |
-| `DATABASE_URL`                       | Yes      | Runtime PostgreSQL URL for the DB connection.                |
-| `DEVELOPER_CONSOLE_IDOS_NODE_URL`    | Yes      | Nodes for developer console (they should be playground.)     |
 
 ## Available scripts
 
 Run these from the `apps/idos-data-dashboard` directory:
 
-| Script                   | Description                                                                |
-| ------------------------ | -------------------------------------------------------------------------- |
-| `pnpm dev`               | Generate the Prisma client, then start the Vite dev server with HMR/HTTPS. |
-| `pnpm build`             | Type-check and produce a production build.                                 |
-| `pnpm preview`           | Serve the production build locally for inspection.                         |
-| `pnpm typecheck`         | Regenerate Prisma types, run route typegen, then run `tsc`.                |
-| `pnpm db:generate`       | Generate the Prisma client from `prisma/schema.prisma`.                    |
-| `pnpm db:pull`           | Introspect the configured Postgres database into the Prisma schema.        |
-| `pnpm db:validate`       | Validate the Prisma schema.                                                |
-| `pnpm db:migrate:dev`    | Create and apply a development migration.                                  |
-| `pnpm db:migrate:deploy` | Apply committed Prisma migrations.                                         |
-
-## Database
-
-This app is the repo's first Prisma consumer and its local setup is the reference point for future migrations.
-
-- Runtime reads continue to use `DATABASE_URL`.
-- Prisma files live in `prisma/`, with the generated client committed under `generated/prisma/`.
-- The initial Prisma baseline migration lives in `prisma/migrations/20260416113000_prisma_baseline/`.
-- For an existing deployed database, baseline Prisma with `prisma migrate resolve --applied 20260416113000_prisma_baseline` instead of re-running the baseline SQL against live tables.
+| Script           | Description                                        |
+| ---------------- | -------------------------------------------------- |
+| `pnpm dev`       | Start the Vite dev server with HMR/HTTPS.          |
+| `pnpm build`     | Type-check and produce a production build.         |
+| `pnpm preview`   | Serve the production build locally for inspection. |
+| `pnpm typecheck` | Run route typegen, then run `tsc`.                 |
 
 ## Architecture
 
