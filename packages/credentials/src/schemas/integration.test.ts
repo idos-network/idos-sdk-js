@@ -255,6 +255,28 @@ describe("all versions issue + verify + parse", () => {
     expect(parsed).toBeInstanceOf(S.VerifiableCredentialKycV3);
     expect(c.kycLevel()).toBe(3);
   });
+
+  it.each([
+    ["KycV3", S.VerifiableCredentialKycV3],
+    ["KycV4", S.VerifiableCredentialKycV4],
+  ] as const)("%s without a nationality", async (_name, Version) => {
+    const person = { firstName: "J", familyName: "D", dateOfBirth: new Date("1990-01-01") };
+    const c = new Version()
+      .setEnvelope(env)
+      .setSubject({ id: "uuid:no-nationality" })
+      .addSection("person", { ...person, nationality: undefined });
+    const vc = await c.issue(key);
+    expect(vc.credentialSubject).not.toHaveProperty("personNationality");
+    expect((await verifyCredential(vc, [key]))[0]).toBe(true);
+    const parsed = await parseCredential(vc);
+    expect(parsed).toBeInstanceOf(Version);
+    expect(parsed.serializeSubject()).toEqual(c.serializeSubject());
+
+    // A value that is present is still checked.
+    expect(() => new Version().addSection("person", { ...person, nationality: "XXX" })).toThrow(
+      /nationality/,
+    );
+  });
 });
 
 // Every generated context key must be a key the class accepts, and vice versa.
