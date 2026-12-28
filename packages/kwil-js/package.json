@@ -56,7 +56,7 @@
   "devDependencies": {
     "@types/node": "catalog:build",
     "@vitest/coverage-v8": "catalog:testing",
-    "dotenv": "^16.4.5",
+    "dotenv": "^18.0.0",
     "ethers": "catalog:ethereum",
     "scrypt-js": "^3.0.1",
     "tsdown": "catalog:build",
