@@ -125,6 +125,21 @@ export class Enclave extends LocalEnclave<LocalEnclaveOptions> {
     });
   }
 
+  /** @see LocalEnclave#confirmUserEncryptionProfileReset */
+  protected async confirmUserEncryptionProfileReset(): Promise<void> {
+    // The create label stays until the request ends; listenToRequests puts back the mode's label.
+    this.unlockButton.classList.add("create");
+    this.unlockButton.style.display = "block";
+    this.unlockButton.disabled = false;
+
+    return new Promise((resolve) => {
+      this.unlockButton.onclick = () => {
+        this.unlockButton.disabled = true;
+        resolve();
+      };
+    });
+  }
+
   /** @see LocalEnclave#confirm */
   async confirm(message: string): Promise<boolean> {
     this.confirmButton.style.display = "block";
@@ -250,6 +265,7 @@ export class Enclave extends LocalEnclave<LocalEnclaveOptions> {
           "decrypt",
           "encrypt",
           "ensureUserEncryptionProfile",
+          "resetUserEncryptionProfile",
           "signTypedDataResponse",
           "backupUserEncryptionProfile",
           "filterCredentials",
@@ -276,6 +292,7 @@ export class Enclave extends LocalEnclave<LocalEnclaveOptions> {
         event.ports[0].postMessage({ error });
       } finally {
         this.unlockButton.style.display = "none";
+        this.unlockButton.classList.toggle("create", this.options.mode === "new");
         this.confirmButton.style.display = "none";
         event.ports[0].close();
       }

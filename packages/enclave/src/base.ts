@@ -200,6 +200,20 @@ export abstract class BaseProvider<K extends EnclaveOptions = EnclaveOptions> {
   }
 
   /**
+   * Sets up a new MPC-stored key for an existing profile whose unlock failed with an error that
+   * `isEncryptionKeyResetError` matches. Without shares under the profile's id, it stores a new
+   * password there. With shares there, it never overwrites them: it derives their key instead,
+   * so a reset that stopped before the profile got the new key can finish.
+   *
+   * Only the public key is returned. Writing it to the profile is up to the profile's inserter.
+   *
+   * @returns The public encryption profile of the new key.
+   */
+  async resetUserEncryptionProfile(): Promise<PublicEncryptionProfile> {
+    throw new Error("Method 'resetUserEncryptionProfile' has to be implemented in the subclass.");
+  }
+
+  /**
    * This method authorizes the origin in case of enclave
    * to use the keys, without user providing the password or MPC again.
    *

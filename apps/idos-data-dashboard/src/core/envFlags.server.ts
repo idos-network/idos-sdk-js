@@ -4,6 +4,10 @@ export const serverEnvSchema = z.object({
   IDOS_ISSUER_SECRET_KEY: z.string(),
   SECRET_KEY_BASE: z.string(),
   SECURE_AUTH_COOKIE: z.enum(["true", "false"]).transform((v) => v === "true"),
+  // Key reset and credential restore. Optional: without them those features answer "not available".
+  DATABASE_URL: z.url().optional(),
+  RELAY_URL: z.url().optional(),
+  RELAY_API_KEY: z.string().min(1).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

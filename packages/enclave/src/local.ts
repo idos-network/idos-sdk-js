@@ -31,6 +31,7 @@ import type {
 } from "./types";
 
 import { BaseProvider } from "./base";
+import { EncryptionKeyMismatchError, EncryptionKeyNotStoredError } from "./errors";
 import { STORAGE_KEYS } from "./keys";
 import { Client as MPCClient } from "./mpc/client";
 
@@ -454,22 +455,28 @@ export class LocalEnclave<
       expectedPublicKey: this.options.expectedUserEncryptionPublicKey,
     },
   ): Promise<PrivateEncryptionProfile> {
-    const secretKey = await keyDerivation(password, userId);
-
-    const keyPair = nacl.box.keyPair.fromSecretKey(secretKey);
+    const keyPair = await this.deriveKeyPair(password, userId);
 
     if (expectedPublicKey && base64Encode(keyPair.publicKey) !== expectedPublicKey) {
+      // A wrong typed password is the user's to fix. MPC shares that open another key need a reset.
+      if (encryptionPasswordStore === "mpc") throw new EncryptionKeyMismatchError();
       throw new Error(
         "Derived encryption public key does not match expectedUserEncryptionPublicKey",
       );
     }
 
-    const profile: PrivateEncryptionProfile = {
-      userId,
-      password,
-      keyPair,
-      encryptionPasswordStore,
-    };
+    return this.saveEncryptionProfile({ userId, password, keyPair, encryptionPasswordStore });
+  }
+
+  private async deriveKeyPair(password: string, userId: string): Promise<nacl.BoxKeyPair> {
+    return nacl.box.keyPair.fromSecretKey(await keyDerivation(password, userId));
+  }
+
+  /** Writes a profile to the store and caches it, replacing whatever profile was stored. */
+  private async saveEncryptionProfile(
+    profile: PrivateEncryptionProfile,
+  ): Promise<PrivateEncryptionProfile> {
+    const { userId, password, keyPair, encryptionPasswordStore } = profile;
     const { obfuscated, obfuscatedBase64 } = this.obfuscatedStoresFor(userId);
     const replacesStoredProfile =
       !(await this.storeHoldsProfile(profile)) ||
@@ -491,6 +498,57 @@ export class LocalEnclave<
     this.storedEncryptionProfile = profile;
     return profile;
   }
+
+  /** @see BaseProvider#resetUserEncryptionProfile */
+  async resetUserEncryptionProfile(): Promise<PublicEncryptionProfile> {
+    if (this.options.encryptionPasswordStore !== "mpc") {
+      throw new Error("Only an MPC-stored encryption key can be set up again");
+    }
+
+    // Bound to the user the reset was started for, like an unlock (see getPrivateEncryptionProfile).
+    const userId = this.userId;
+    await this.confirmUserEncryptionProfileReset();
+
+    const { status, secret, verified } = await this.downloadSecret(userId);
+    let password: string;
+    if (status === "ok" && secret) {
+      // An earlier reset stored these shares and stopped before the profile got their key. No
+      // expected key can check the password here, so the shares have to vouch for it themselves.
+      if (!verified) {
+        throw Error("Too few MPC shares to verify the stored secret. Try again later.");
+      }
+      password = utf8Decode(secret);
+    } else if (status === "not-stored") {
+      password = generatePassword();
+      await this.storeMPCPassword(password, userId);
+    } else {
+      throw Error("A secret might be stored at MPC ZK nodes, but can't be obtained");
+    }
+
+    // The download can outlast the deadline: expire the old profile first.
+    if (await this.store.hasRememberDurationElapsed()) {
+      await this.reset();
+    }
+
+    // The profile still holds its previous key until its inserter writes this one, so the
+    // expected key is not checked. Until then an unlock of this profile fails with a mismatch.
+    const keyPair = await this.deriveKeyPair(password, userId);
+    await this.saveEncryptionProfile({ userId, password, keyPair, encryptionPasswordStore: "mpc" });
+    // MPC profiles never expire, as after an unlock.
+    await this.store.setRememberDuration(undefined);
+
+    return {
+      userId,
+      userEncryptionPublicKey: base64Encode(keyPair.publicKey),
+      encryptionPasswordStore: "mpc",
+    };
+  }
+
+  /**
+   * Waits until the user agrees to set up a new key. Override it to ask in the enclave's own
+   * UI, so that an embedding page can't start a reset alone.
+   */
+  protected async confirmUserEncryptionProfileReset(): Promise<void> {}
 
   /**
    * @param userId - The user the unlock is for.
@@ -522,17 +580,38 @@ export class LocalEnclave<
         return utf8Decode(downloadedPassword);
       }
 
+      if (downloadStatus === "not-stored") {
+        throw new EncryptionKeyNotStoredError();
+      }
+
       throw Error("A secret might be stored at MPC ZK nodes, but can't be obtained");
     }
 
     const password = generatePassword();
+    await this.storeMPCPassword(password, userId);
+
+    return password;
+  }
+
+  /**
+   * Uploads a new password's shares under the profile's id, then downloads them by that id.
+   * A profile whose shares can't be read back under its own id would have a key nobody can
+   * open again, so the new key is only used once the download returns the same password, from
+   * which the profile's id derives the same key.
+   */
+  private async storeMPCPassword(password: string, userId: string): Promise<void> {
     const { status: uploadStatus } = await this.uploadSecret(password, userId);
 
     if (uploadStatus !== "success") {
       throw Error(`A secret upload failed with status: ${uploadStatus}`);
     }
 
-    return password;
+    const { status: downloadStatus, secret } = await this.downloadSecret(userId);
+    if (downloadStatus !== "ok" || !secret || utf8Decode(secret) !== password) {
+      throw Error(
+        `The uploaded secret can't be read back under the profile's id (status: ${downloadStatus})`,
+      );
+    }
   }
 
   private get mpcClient(): MPCClient {

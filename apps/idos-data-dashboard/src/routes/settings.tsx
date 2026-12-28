@@ -1,3 +1,4 @@
+import { isEncryptionKeyResetError } from "@idos-network/client";
 import { DownloadIcon, FileLockIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -5,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useIDOSClient } from "@/hooks/idOS";
 import { safeParse } from "@/lib/credential-utils";
+import { reportEncryptionError } from "@/lib/key-reset";
 
 export const handle = { breadcrumb: "Settings" };
 
@@ -40,6 +42,7 @@ export default function Settings() {
         waitForDismiss(controller.signal),
       ]);
     } catch (error) {
+      if (isEncryptionKeyResetError(error)) return reportEncryptionError(error);
       const isDismissed = error instanceof DOMException && error.name === "AbortError";
       if (!isDismissed) {
         toast.error("Backup failed", {
@@ -74,7 +77,8 @@ export default function Settings() {
               public_notes: safeParse(cred.public_notes),
               content: tryParseJson(content),
             };
-          } catch {
+          } catch (error) {
+            reportEncryptionError(error);
             return {
               id: cred.id,
               public_notes: safeParse(cred.public_notes),
@@ -104,6 +108,7 @@ export default function Settings() {
         description: `${decrypted.length} credential${decrypted.length === 1 ? "" : "s"} exported successfully.`,
       });
     } catch (error) {
+      if (isEncryptionKeyResetError(error)) return reportEncryptionError(error);
       const isDismissed = error instanceof DOMException && error.name === "AbortError";
       if (!isDismissed) {
         toast.error("Download failed", {

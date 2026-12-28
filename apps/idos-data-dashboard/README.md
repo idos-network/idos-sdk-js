@@ -84,6 +84,28 @@ Both apps must run over HTTPS (handled automatically by `mkcert`).
 | `VITE_EMBEDDED_WALLET_APP_URLS`      | Yes      | Comma-separated URLs for the embedded wallet add flow popup. |
 | `VITE_FACESIGN_ENCLAVE_URL`          | No       | URL of the FaceSign enclave for biometric authentication.    |
 
+Server-side variables (never exposed to the browser):
+
+| Variable                 | Required | Description                                                                                       |
+| ------------------------ | -------- | ------------------------------------------------------------------------------------------------- |
+| `IDOS_ISSUER_SECRET_KEY` | Yes      | Hex ed25519 secret key the dashboard signs profile calls with, as the inserter of its profiles.   |
+| `SECRET_KEY_BASE`        | Yes      | Secret that signs the session cookie.                                                             |
+| `SECURE_AUTH_COOKIE`     | Yes      | `true` to mark the session cookie `Secure` (and name it `__Host-session`).                        |
+| `DATABASE_URL`           | No       | Postgres URL for the [key reset list](#key-reset-for-flagged-profiles). Without it, no key reset. |
+| `RELAY_URL`              | No       | Relay origin for [credential restore](#key-reset-for-flagged-profiles). Only idOS hosts.          |
+| `RELAY_API_KEY`          | No       | Bearer token for Relay's credential restore endpoints.                                            |
+
+### Key reset for flagged profiles
+
+When the enclave finds no encryption key stored for an MPC profile, the dashboard shows a screen to set up a new one. Only profiles listed in the dashboard's database may do so, once; any other profile gets a support contact.
+
+1. The user signs the idOS gateway's sign-in message with their wallet (`/api/wallet-sign-in`). The server completes the sign-in itself and learns the profile and its wallets from the network.
+2. The enclave creates a new password, stores it at the MPC nodes under the profile's id, reads it back, and returns the new public key. It never overwrites stored shares: if they exist, it returns the key they derive, so an interrupted reset can finish.
+3. `/api/key-reset` writes the new key with `update_user_pub_key_as_inserter`, using the dashboard's issuer key, and removes the profile from the list.
+4. After logging in again, the dashboard offers to delete credentials the new key can't open. If the credential's issuer can restore it (`/api/credential-restore`, which calls Relay), the old original is deleted first and the user stores the restored credential.
+
+Every step can run again at the next login. The list is a single table, created by hand from [`db/key-reset-allowlist.sql`](db/key-reset-allowlist.sql); its rows are added by hand too.
+
 ## Available scripts
 
 Run these from the `apps/idos-data-dashboard` directory:

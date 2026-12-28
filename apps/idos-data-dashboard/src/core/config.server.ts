@@ -1,7 +1,8 @@
 import { COMMON_ENV } from "@/core/envFlags.common";
+import { SERVER_ENV } from "@/core/envFlags.server";
 
 /**
- * Server-side URLs that carry the issuer key's signatures.
+ * Server-side URLs that carry the issuer key's signatures or the Relay API key.
  *
  * The server has no page hostname to pick an environment from, so these are still read from the
  * environment, but only idOS's own hosts are accepted: an edited variable can switch between idOS
@@ -12,6 +13,12 @@ export const ALLOWED_NODE_URLS: readonly string[] = [
   "https://nodes.idos.network",
   "https://nodes.playground.idos.network",
   "https://nodes.staging.idos.network",
+];
+
+export const ALLOWED_RELAY_URLS: readonly string[] = [
+  "https://relay.idos.network",
+  "https://relay.playground.idos.network",
+  "https://relay.staging.idos.network",
 ];
 
 const LOOPBACK_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
@@ -44,4 +51,9 @@ export function assertAllowedUrl(
 /** Node for the issuer-signed profile calls. */
 export function serverIdosNodeUrl(): string {
   return assertAllowedUrl("VITE_IDOS_NODE_URL", COMMON_ENV.IDOS_NODE_URL, ALLOWED_NODE_URLS);
+}
+
+/** Relay, which receives RELAY_API_KEY as a bearer token. */
+export function relayUrl(): string {
+  return assertAllowedUrl("RELAY_URL", SERVER_ENV.RELAY_URL, ALLOWED_RELAY_URLS);
 }
