@@ -1,6 +1,6 @@
 {
   "name": "@idos-network/enclave",
-  "version": "3.0.7",
+  "version": "3.1.0",
   "description": "idOS Enclave JavaScript SDK",
   "homepage": "https://idos.network",
   "license": "MIT",
@@ -54,7 +54,7 @@
     "@types/chrome": "^0.3.0",
     "@types/node": "catalog:build",
     "@vitest/coverage-v8": "catalog:testing",
-    "jsdom": "^22.1.0",
+    "jsdom": "^31.3.0",
     "tsdown": "catalog:build",
     "typescript": "catalog:build",
     "vitest": "catalog:testing"
