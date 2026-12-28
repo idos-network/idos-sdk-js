@@ -258,6 +258,45 @@ describe("signer switching on a shared idle client", () => {
     await expect(withD.hasProfile()).resolves.toBe(true);
   });
 
+  it("logs out after a login whose iframe enclave never answers", async () => {
+    vi.useFakeTimers();
+    try {
+      const idle = idleClient();
+      const postMessage = vi.fn();
+      const iframeEnclave = Object.assign(Object.create(IframeEnclave.prototype), {
+        options: {},
+        hostUrl: new URL("https://enclave.example"),
+        iframe: { contentWindow: { postMessage } },
+      });
+      const withSigner = await new idOSClientIdle(
+        idle.store,
+        idle.kwilClient,
+        iframeEnclave,
+        idle.blobGateway,
+      ).withUserSigner(ed25519Signer(1));
+
+      const creating = expect(withSigner.createUserEncryptionProfile("user-id")).rejects.toThrow(
+        /did not answer "reconfigure"/,
+      );
+      const loggingOut = expect(withSigner.logOut()).rejects.toThrow(
+        /did not answer "forgetParentOrigin"/,
+      );
+      await vi.advanceTimersByTimeAsync(20_000);
+      await creating;
+      await loggingOut;
+      expect(idle.kwilClient.signer).toBeUndefined();
+
+      // The iframe is back: the retry finishes the logout.
+      postMessage.mockImplementation((_message: unknown, _origin: string, [port]: MessagePort[]) =>
+        port.postMessage({ result: undefined }),
+      );
+      vi.useRealTimers();
+      await expect(withSigner.logOut()).resolves.toBeInstanceOf(idOSClientIdle);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("does not reconfigure the enclave after a newer signer takes over during login", async () => {
     const idle = idleClient();
     let releaseGetUser = (): void => {};

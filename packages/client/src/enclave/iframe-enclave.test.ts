@@ -25,7 +25,10 @@ describe("IframeEnclave", () => {
     expect(postMessage).not.toHaveBeenCalled();
   });
 
-  it("rejects forgetParentOrigin when the iframe never answers", async () => {
+  it.each([
+    ["forgetParentOrigin", (enclave: IframeEnclave) => enclave.forgetParentOrigin()],
+    ["reconfigure", (enclave: IframeEnclave) => enclave.reconfigure()],
+  ])("rejects %s when the iframe never answers", async (_method, request) => {
     vi.useFakeTimers();
     document.body.innerHTML = '<div id="enclave"></div>';
     const enclave = new IframeEnclave({
@@ -35,7 +38,7 @@ describe("IframeEnclave", () => {
     const iframe = (enclave as unknown as { iframe: HTMLIFrameElement }).iframe;
     Object.defineProperty(iframe, "contentWindow", { value: { postMessage: vi.fn() } });
 
-    const result = expect(enclave.forgetParentOrigin()).rejects.toThrow(/did not answer/);
+    const result = expect(request(enclave)).rejects.toThrow(/did not answer/);
     await vi.advanceTimersByTimeAsync(10_000);
     await result;
   });
@@ -48,6 +51,30 @@ describe("IframeEnclave", () => {
     });
 
     await expect(enclave.forgetParentOrigin()).rejects.toThrow(TypeError);
+  });
+
+  it("keeps waiting for a decrypt, which can need the user to unlock the key", async () => {
+    vi.useFakeTimers();
+    document.body.innerHTML = '<div id="enclave"></div>';
+    const enclave = new IframeEnclave({
+      container: "#enclave",
+      url: "https://enclave.example",
+    });
+    const iframe = (enclave as unknown as { iframe: HTMLIFrameElement }).iframe;
+    let replyPort: MessagePort | undefined;
+    const postMessage = vi.fn((_message: unknown, _origin: string, [port]: MessagePort[]) => {
+      replyPort = port;
+    });
+    Object.defineProperty(iframe, "contentWindow", { value: { postMessage } });
+
+    const settled = vi.fn();
+    const decrypted = enclave.decrypt(new Uint8Array([1]), new Uint8Array([2]));
+    decrypted.then(settled, settled);
+    await vi.advanceTimersByTimeAsync(600_000);
+    expect(settled).not.toHaveBeenCalled();
+
+    replyPort?.postMessage({ result: "plaintext" });
+    await expect(decrypted).resolves.toBe("plaintext");
   });
 
   it("asks the iframe to forget this origin", async () => {

@@ -20,8 +20,9 @@ export interface IframeEnclaveOptions extends EnclaveOptions {
   throwOnUserCancelUnlock?: boolean;
 }
 
-// Logout must not wait forever on an iframe that is gone or hung: it holds the session turn.
-const FORGET_PARENT_ORIGIN_TIMEOUT_MS = 10_000;
+// For requests that hold the client's session turn (login and logout). The iframe answers them
+// without the user, so one that is gone or hung must not block every later login and logout.
+const SESSION_REQUEST_TIMEOUT_MS = 10_000;
 
 export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
   private container: string;
@@ -70,13 +71,13 @@ export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
    * asks the user again. The stored profile stays, because other sites share it.
    */
   async forgetParentOrigin(): Promise<void> {
-    await this.send("forgetParentOrigin", [], FORGET_PARENT_ORIGIN_TIMEOUT_MS);
+    await this.send("forgetParentOrigin", [], SESSION_REQUEST_TIMEOUT_MS);
   }
 
   /** @override parent method to call iframe */
   async reconfigure(options: Omit<IframeEnclaveOptions, "container" | "url"> = {}): Promise<void> {
     super.reconfigure(options);
-    await this.requestToEnclave("reconfigure", this.options);
+    await this.send("reconfigure", [this.options], SESSION_REQUEST_TIMEOUT_MS);
   }
 
   /** @override parent method to call iframe */
