@@ -23,6 +23,7 @@ import type {
   MPCPasswordContext,
   PasswordContext,
 } from "@idos-network/enclave";
+
 import { LocalEnclave, type LocalEnclaveOptions } from "@idos-network/enclave/local";
 
 const ENCLAVE_AUTHORIZED_ORIGINS_KEY = "enclave-authorized-origins";
@@ -37,6 +38,7 @@ export class Enclave extends LocalEnclave<LocalEnclaveOptions> {
 ```typescript
 import { idOSClientConfiguration } from "@idos-network/client";
 import { ChromeExtensionStore } from "@idos-network/utils/store";
+
 import { Enclave as ChromeExtensionEnclave } from "./enclave"; // The custom Enclave from the example above
 
 const configuration = new idOSClientConfiguration<ChromeExtensionEnclave>({

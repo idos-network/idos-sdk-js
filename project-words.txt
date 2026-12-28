@@ -22,6 +22,7 @@ checksummed
 chunker
 ciphertext
 codegen
+coderabbitai
 CPRA
 createusertest
 creit
@@ -46,6 +47,7 @@ GHSA
 heroicons
 heroui
 hexlify
+hiett
 hono
 iban
 idos
@@ -107,6 +109,7 @@ pstn
 publint
 qrcode
 rawstatement
+rdfs
 Reown
 resreq
 Revalidator

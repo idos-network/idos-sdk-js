@@ -9,8 +9,20 @@ const getHeaders = {
 
 export type RequestType = "GET" | "PUT" | "POST" | "PATCH";
 
+/**
+ * How long one request to an engine may take. An engine that stops answering without refusing
+ * the connection would otherwise hold every upload and unlock until the browser gives up; with a
+ * limit, its share simply counts as missing.
+ */
+export const REQUEST_TIMEOUT_MS = 20_000;
+
 function buildOptions<T>(method: RequestType, headers: RequestInit["headers"], entityBytes: T) {
-  const result: RequestInit = { method, headers, body: null };
+  const result: RequestInit = {
+    method,
+    headers,
+    body: null,
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  };
 
   if (entityBytes != null) {
     result.body = JSON.stringify(entityBytes);

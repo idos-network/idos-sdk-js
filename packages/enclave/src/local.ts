@@ -43,6 +43,8 @@ export interface LocalEnclaveOptions extends EnclaveOptions {
     numMalicious: number;
     numNodes: number;
     numToReconstruct: number;
+    /** Engines that no longer serve the contract; see `ClientOptions.retiredNodes` in `mpc/client`. */
+    retiredNodes?: readonly string[];
   };
 }
 
@@ -88,6 +90,7 @@ export class LocalEnclave<
         options.walletType ?? "EVM",
         options.walletAddress ?? "",
         options.walletPublicKey,
+        { retiredNodes: options.mpcConfiguration.retiredNodes },
       );
     }
   }
@@ -337,7 +340,7 @@ export class LocalEnclave<
     if (context.encryptionPasswordStore === "mpc") {
       // TODO: This is resetting duration, but should?
       rememberDuration = undefined;
-      password = await this.ensureMPCPassword(userId);
+      password = await this.ensureMPCPassword(userId, expectedPublicKey);
       encryptionPasswordStore = "mpc";
     }
 
@@ -354,6 +357,7 @@ export class LocalEnclave<
       password,
       userId,
       encryptionPasswordStore,
+      { expectedPublicKey },
     );
     // Only a saved profile gets a new deadline, so a failed unlock cannot extend the old one.
     await this.store.setRememberDuration(rememberDuration);
@@ -435,6 +439,10 @@ export class LocalEnclave<
    * @param password - The password to use.
    * @param userId - The user id to use.
    * @param encryptionPasswordStore - The encryption password store to use.
+   * @param check - The public key the derived key must match. `{ expectedPublicKey: undefined }`
+   * means no check: a caller that read the key earlier passes it here, and the method does not
+   * read the configured one again. Without this argument, the key configured when the call
+   * starts is used, so a reconfigure while the key is derived cannot remove the check.
    *
    * @returns The encryption profile.
    */
@@ -442,12 +450,14 @@ export class LocalEnclave<
     password: string,
     userId: string,
     encryptionPasswordStore: EncryptionPasswordStore,
+    { expectedPublicKey }: { expectedPublicKey: string | undefined } = {
+      expectedPublicKey: this.options.expectedUserEncryptionPublicKey,
+    },
   ): Promise<PrivateEncryptionProfile> {
     const secretKey = await keyDerivation(password, userId);
 
     const keyPair = nacl.box.keyPair.fromSecretKey(secretKey);
 
-    const expectedPublicKey = this.options.expectedUserEncryptionPublicKey;
     if (expectedPublicKey && base64Encode(keyPair.publicKey) !== expectedPublicKey) {
       throw new Error(
         "Derived encryption public key does not match expectedUserEncryptionPublicKey",
@@ -482,12 +492,33 @@ export class LocalEnclave<
     return profile;
   }
 
-  protected async ensureMPCPassword(userId: string = this.userId): Promise<string> {
+  /**
+   * @param userId - The user the unlock is for.
+   * @param expectedPublicKey - The key the unlock checks the derived key against. The caller reads
+   * it once, with userId, and passes the same value to createEncryptionProfileFromPassword. It is
+   * never read here from the options, which the parent can change while the unlock runs: without
+   * it, a password from too few shares is refused.
+   */
+  protected async ensureMPCPassword(
+    userId: string = this.userId,
+    expectedPublicKey?: string,
+  ): Promise<string> {
     if (this.options?.mode !== "new") {
-      const { status: downloadStatus, secret: downloadedPassword } =
-        await this.downloadSecret(userId);
+      const {
+        status: downloadStatus,
+        secret: downloadedPassword,
+        verified,
+      } = await this.downloadSecret(userId);
 
       if (downloadStatus === "ok" && downloadedPassword) {
+        // Too few shares came back to catch an altered one. Such a password is trusted only once
+        // the key it derives matches expectedPublicKey, which the caller passes on to
+        // createEncryptionProfileFromPassword.
+        if (!verified && !expectedPublicKey) {
+          throw Error(
+            "Too few MPC shares to verify the secret, and no expected public key to check it against",
+          );
+        }
         return utf8Decode(downloadedPassword);
       }
 
@@ -511,9 +542,10 @@ export class LocalEnclave<
     return this.mpcClientInstance;
   }
 
-  private async downloadSecret(userId: string): Promise<{
+  protected async downloadSecret(userId: string): Promise<{
     status: string;
     secret: Buffer<ArrayBufferLike> | undefined;
+    verified: boolean;
   }> {
     // I really don't like this, I guess the walletAddress should be stored in the store.
     if (!this.options.walletAddress) {

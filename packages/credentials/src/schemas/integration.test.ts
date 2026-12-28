@@ -125,6 +125,26 @@ describe("all versions issue + verify + parse", () => {
     expect(await parseCredential(vc)).toBeInstanceOf(S.VerifiableCredentialFaceIdV1);
   });
 
+  it("SelfieV1", async () => {
+    const c = new S.VerifiableCredentialSelfieV1()
+      .setEnvelope({ ...env, issued: new Date("2022-01-01") })
+      .setSubject({ id: "uuid:selfie" })
+      .addSection("biometric", {
+        selfieFile: Buffer.from("S"),
+        selfieFileType: "image/jpeg",
+        source: "LIVENESS",
+        provider: "FaceTec",
+        selfieFileName: "selfie.jpg",
+        selfieMatch: 99,
+      });
+    const vc = await c.issue(key);
+    expect((await verifyCredential(vc, [key]))[0]).toBe(true);
+    const parsed = await parseCredential(vc);
+    expect(parsed).toBeInstanceOf(S.VerifiableCredentialSelfieV1);
+    expect(parsed).not.toBeInstanceOf(S.VerifiableCredentialKycV3);
+    expect(parsed.publicNotes()).toEqual(c.publicNotes());
+  });
+
   it("KycV3 with every section populated", async () => {
     const c = new S.VerifiableCredentialKycV3()
       .setEnvelope(env)
@@ -245,6 +265,7 @@ describe("generated contexts match the classes", () => {
     ["idos-credential-subject-v3", S.VerifiableCredentialKycV3],
     ["idos-credential-subject-face-id-v1", S.VerifiableCredentialFaceIdV1],
     ["idos-credential-subject-edd-v1", S.VerifiableCredentialEddV1],
+    ["idos-credential-subject-selfie-v1", S.VerifiableCredentialSelfieV1],
   ] as const;
 
   it.each(cases)("%s", async (asset, Version) => {

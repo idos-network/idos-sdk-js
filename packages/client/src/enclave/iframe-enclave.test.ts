@@ -6,6 +6,7 @@ import { IframeEnclave } from "./iframe-enclave";
 
 describe("IframeEnclave", () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
     document.body.replaceChildren();
   });
@@ -37,7 +38,6 @@ describe("IframeEnclave", () => {
     const result = expect(enclave.forgetParentOrigin()).rejects.toThrow(/did not answer/);
     await vi.advanceTimersByTimeAsync(10_000);
     await result;
-    vi.useRealTimers();
   });
 
   it("rejects forgetParentOrigin when the iframe is detached", async () => {

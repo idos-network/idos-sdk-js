@@ -5,21 +5,22 @@ import crypto from "node:crypto";
 import nacl from "tweetnacl";
 import { z } from "zod";
 
-import { COMMON_ENV } from "@/core/envFlags.common";
+import { serverIdosNodeUrl } from "@/core/config.server";
 import { SERVER_ENV } from "@/core/envFlags.server";
 import { sessionStorage } from "@/core/sessions.server";
-import { WalletType } from "@/generated/prisma/enums";
 import { evmPublicKeyFromSignature } from "@/lib/evm-public-key";
 import { toSecondPrecisionIso } from "@/lib/rfc3339";
 
 import type { Route } from "./+types/profile";
+
+const WalletType = z.enum(["FaceSign", "EVM", "NEAR", "Stellar", "XRPL"]);
 
 let issuerPromise: Promise<idOSIssuer> | undefined;
 
 function getIssuer(): Promise<idOSIssuer> {
   issuerPromise ??= idOSIssuer
     .init({
-      nodeUrl: COMMON_ENV.IDOS_NODE_URL,
+      nodeUrl: serverIdosNodeUrl(),
       signingKeyPair: nacl.sign.keyPair.fromSecretKey(hexDecode(SERVER_ENV.IDOS_ISSUER_SECRET_KEY)),
     })
     .catch((error: unknown) => {
@@ -33,7 +34,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   const session = await sessionStorage.getSession(request.headers.get("Cookie"));
   const url = new URL(request.url);
   const address = url.searchParams.get("address");
-  const walletType = z.enum(WalletType).safeParse(url.searchParams.get("walletType"));
+  const walletType = WalletType.safeParse(url.searchParams.get("walletType"));
 
   if (!address || !walletType.success) {
     return Response.json({ error: "Wallet address and type are required" }, { status: 400 });
@@ -75,7 +76,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 const ProfileSchema = z.object({
   recipientEncryptionPublicKey: z.string(),
   encryptionPasswordStore: z.enum(["user", "mpc", "mm"]),
-  walletType: z.enum(WalletType),
+  walletType: WalletType,
   walletAddress: z.string(),
   walletPublicKey: z.string(),
   signature: z.string(),

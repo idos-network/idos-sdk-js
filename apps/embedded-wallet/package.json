@@ -1,12 +1,14 @@
 {
   "name": "embedded-wallet",
-  "version": "0.4.12",
+  "version": "0.4.14",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "coverage": "vitest run --coverage",
     "dev": "vite",
     "preview": "vite preview",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -15,7 +17,6 @@
     "@idos-network/kwil-infra": "workspace:*",
     "@idos-network/utils": "workspace:*",
     "@near-wallet-selector/core": "catalog:near",
-    "@near-wallet-selector/here-wallet": "catalog:near",
     "@near-wallet-selector/meteor-wallet": "catalog:near",
     "@near-wallet-selector/modal-ui": "catalog:near",
     "@reown/appkit": "catalog:reown",
@@ -23,8 +24,8 @@
     "@stellar/stellar-base": "catalog:stellar",
     "@stepperize/react": "^5.1.9",
     "@tanstack/react-query": "catalog:tanstack",
+    "@wagmi/core": "catalog:ethereum",
     "@web3icons/react": "^4.1.20",
-    "qs": "catalog:utils",
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "viem": "catalog:ethereum",
@@ -36,10 +37,15 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.5",
+    "@vitest/coverage-v8": "catalog:testing",
     "tailwindcss": "^4.3.3",
     "typescript": "catalog:build",
     "vite": "catalog:build",
     "vite-plugin-mkcert": "^1.17.12",
-    "vite-plugin-node-polyfills": "catalog:build"
+    "vite-plugin-node-polyfills": "catalog:build",
+    "vitest": "catalog:testing"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

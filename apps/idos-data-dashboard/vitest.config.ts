@@ -22,7 +22,7 @@ export default defineConfig({
     coverage: {
       ...coverageConfig,
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/generated/**"],
+      exclude: ["src/**/*.test.{ts,tsx}"],
     },
   },
 });

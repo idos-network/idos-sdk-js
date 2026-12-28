@@ -1,5 +1,44 @@
 # idos-enclave
 
+## 0.4.13
+
+### Patch Changes
+
+- 087ae3a: MPC client: add a `retiredNodes` option listing engines that no longer serve the contract. They keep their places in the contract's node list, but the client sends them nothing: their shares are not uploaded, and secrets are rebuilt from the other engines. Each request to an engine now times out after 20 seconds, so an engine that stops answering counts as a missing share instead of holding the whole unlock.
+
+  `downloadSecret` also returns `verified`: whether enough shares came back for an altered one to make reconstruction fail. The enclave accepts an unverified password only when an expected public key is set, so the key it derives is checked.
+
+  The idOS enclave retires one engine per operator on production and playground and rebuilds a password from any 3 shares, so one of the 4 active engines can be down.
+
+- Updated dependencies [087ae3a]
+  - @idos-network/enclave@3.1.0
+
+## 0.4.12
+
+### Patch Changes
+
+- @idos-network/enclave@3.0.7
+
+## 0.4.11
+
+### Patch Changes
+
+- aa1a75a: Raise dependencies
+- Updated dependencies [aa1a75a]
+- Updated dependencies [aa1a75a]
+  - @idos-network/enclave@3.0.6
+  - @idos-network/utils@3.3.1
+
+## 0.4.10
+
+### Patch Changes
+
+- 8643431: Pin the FaceSign service URLs, allowed origins, FaceTec settings and MPC configuration in source, chosen by the page's hostname, so a Vercel environment variable can no longer change them on a deployed host. The FaceSign handoff store only accepts the idOS Upstash host; the dev server may also use a Redis REST endpoint on loopback. Production FaceSign no longer accepts staging and playground origins.
+- 01af44e: Pin each app's Vercel framework, install command and build command in `vercel.json`, and its Node major version in `engines.node`, so these can't be changed in the Vercel project settings. The values are the ones Vercel uses today: `pnpm install`, then the Turborepo build it selects for monorepos, with `--force` so the build never replays cached package builds from Turborepo's shared remote cache, on Node 24 (`idos-enclave` and `embedded-wallet` move from the 22.x project setting to 24.x, the version in `.node-version` that CI runs on).
+- Updated dependencies [247fcc7]
+  - @idos-network/credentials@4.2.0
+  - @idos-network/enclave@3.0.5
+
 ## 0.4.9
 
 ### Patch Changes
