@@ -102,7 +102,7 @@ catalogs:
     "blockstore-core": "^7.0.1"
     "borsh": "^2.0.0"
     "bs58": "^6.0.0"
-    "es-toolkit": "^1.50.0"
+    "es-toolkit": "^1.53.1"
     "ipfs-unixfs-importer": "^17.1.1"
 
   xrp:
@@ -146,6 +146,12 @@ overrides:
   # Security: decode-uri-component quadratic DoS (GHSA-qr28-fpjm-wq7f). query-string@7 (WalletConnect,
   # Meteor) asks for ^0.2.2, which has no fix. Pin the patch for the same reason as toml above.
   "decode-uri-component": "0.5.1"
+  # Security: es-toolkit compat/template code injection (GHSA-mc5p-3gj7-h877, fixed in 1.53.1).
+  # @walletconnect/core and @walletconnect/universal-provider pin 1.39.3 exactly.
+  "es-toolkit@1.39.3": "1.54.0"
+  # Security: domutils quadratic work on nested documents (GHSA-67qx-9g9r-35qr, GHSA-42h4-gpjh-8xhf,
+  # fixed in 4.1.0). css-select@5 (build-time only, through @preact/preset-vite) asks for ^3.
+  "css-select@5>domutils": "4.1.2"
   effect: "^3.22.1"
 
   # Since version 11.0 this is ESM only, but there is a nested dependency error, which relies on commonJS import
