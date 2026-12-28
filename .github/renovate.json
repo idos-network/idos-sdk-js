@@ -5,6 +5,8 @@
   "assignees": ["@strnadj", "@pkoch"],
   "schedule": ["before 6am on the first day of the month"],
   "vulnerabilityAlerts": {
+    "description": "`enabled` lets security updates through the packageRules below that disable other updates.",
+    "enabled": true,
     "labels": ["dependencies", "security"],
     "assignees": ["@strnadj", "@pkoch"],
     "schedule": "at any time"
@@ -27,7 +29,7 @@
       "matchPackageNames": ["*"]
     },
     {
-      "description": "Major npm updates usually need code changes. Each gets its own PR, and only after someone ticks it in the Dependency Dashboard issue.",
+      "description": "Major npm updates usually need code changes. Each gets its own PR, and only after someone ticks it in the Dependency Dashboard issue. Packages of one monorepo (vitest, react) stay in one PR, because they need matching versions.",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
