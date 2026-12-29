@@ -20,6 +20,10 @@ export interface IframeEnclaveOptions extends EnclaveOptions {
   throwOnUserCancelUnlock?: boolean;
 }
 
+// For requests that hold the client's session turn (login and logout). The iframe answers them
+// without the user, so one that is gone or hung must not block every later login and logout.
+const SESSION_REQUEST_TIMEOUT_MS = 10_000;
+
 export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
   private container: string;
   private iframe: HTMLIFrameElement;
@@ -67,13 +71,13 @@ export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
    * asks the user again. The stored profile stays, because other sites share it.
    */
   async forgetParentOrigin(): Promise<void> {
-    await this.requestToEnclave("forgetParentOrigin");
+    await this.send("forgetParentOrigin", [], SESSION_REQUEST_TIMEOUT_MS);
   }
 
   /** @override parent method to call iframe */
   async reconfigure(options: Omit<IframeEnclaveOptions, "container" | "url"> = {}): Promise<void> {
     super.reconfigure(options);
-    await this.requestToEnclave("reconfigure", this.options);
+    await this.send("reconfigure", [this.options], SESSION_REQUEST_TIMEOUT_MS);
   }
 
   /** @override parent method to call iframe */
@@ -248,24 +252,46 @@ export class IframeEnclave extends BaseProvider<IframeEnclaveOptions> {
     method: TMethod,
     ...args: BaseProviderMethodArgs[TMethod]
   ): Promise<BaseProviderMethodReturn[TMethod]> {
+    return this.send(method, args);
+  }
+
+  // No timeout by default: unlock and confirm wait on the user.
+  private send<TMethod extends keyof BaseProviderMethodArgs>(
+    method: TMethod,
+    args: BaseProviderMethodArgs[TMethod],
+    timeoutMs?: number,
+  ): Promise<BaseProviderMethodReturn[TMethod]> {
     return new Promise((resolve, reject) => {
       const { port1, port2 } = new MessageChannel();
+      // Closing the port drops a reply that arrives after the request already failed.
+      const fail = (error: unknown): void => {
+        clearTimeout(timer);
+        port1.close();
+        reject(error);
+      };
+      const timer =
+        timeoutMs === undefined
+          ? undefined
+          : setTimeout(
+              () => fail(new Error(`Enclave did not answer "${method}" in ${timeoutMs}ms`)),
+              timeoutMs,
+            );
 
       port1.onmessage = ({ data }) => {
+        if (data.error) return fail(data.error);
+        clearTimeout(timer);
         port1.close();
-        // oxlint-disable-next-line no-unused-expressions
-        data.error ? reject(data.error) : resolve(data.result);
+        resolve(data.result);
       };
 
-      // oxlint-disable-next-line typescript/no-non-null-assertion -- Make the explosion visible.
-      this.iframe.contentWindow!.postMessage(
-        {
-          method,
-          data: args,
-        },
-        this.hostUrl.origin,
-        [port2],
-      );
+      try {
+        // oxlint-disable-next-line typescript/no-non-null-assertion -- A detached iframe rejects below.
+        this.iframe.contentWindow!.postMessage({ method, data: args }, this.hostUrl.origin, [
+          port2,
+        ]);
+      } catch (error) {
+        fail(error);
+      }
     });
   }
 
