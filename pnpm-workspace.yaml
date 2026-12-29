@@ -19,7 +19,7 @@ allowBuilds:
 
 catalogs:
   build:
-    "@types/node": "25.9.12"
+    "@types/node": "26.6.12"
     "tsdown": "^0.23.0"
     "typescript": "^5.9.3"
     "vite": "8.4.1"
