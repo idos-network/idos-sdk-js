@@ -5,6 +5,8 @@
   "assignees": ["@strnadj", "@pkoch"],
   "schedule": ["before 6am on the first day of the month"],
   "vulnerabilityAlerts": {
+    "description": "`enabled` lets security updates through the packageRules below that disable other updates.",
+    "enabled": true,
     "labels": ["dependencies", "security"],
     "assignees": ["@strnadj", "@pkoch"],
     "schedule": "at any time"
@@ -16,11 +18,52 @@
     },
     {
       "matchManagers": ["npm"],
-      "matchUpdateTypes": ["major", "minor", "patch"],
-      "groupName": "js all dependencies",
-      "groupSlug": "js-all-dependencies",
       "labels": ["dependencies", "JavaScript"],
       "matchPackageNames": ["*"]
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "js all dependencies",
+      "groupSlug": "js-all-dependencies",
+      "matchPackageNames": ["*"]
+    },
+    {
+      "description": "Major npm updates usually need code changes. Each gets its own PR, and only after someone ticks it in the Dependency Dashboard issue. Packages of one monorepo (vitest, react) stay in one PR, because they need matching versions.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "NEAR libraries only work together at matching major versions.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["near-api-js", "@near-wallet-selector/**"],
+      "groupName": "near",
+      "groupSlug": "near"
+    },
+    {
+      "description": "Stellar libraries only work together at matching major versions.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["@stellar/**", "@creit.tech/stellar-wallets-kit"],
+      "groupName": "stellar",
+      "groupSlug": "stellar"
+    },
+    {
+      "description": "XRP libraries only work together at matching major versions.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["xrpl", "ripple-keypairs"],
+      "groupName": "xrp",
+      "groupSlug": "xrp"
+    },
+    {
+      "description": "Overrides in pnpm-workspace.yaml hold a dependency at a major version its dependents can use, so a newer major breaks them.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["pnpm-workspace.overrides"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     },
     {
       "matchManagers": ["github-actions"],
@@ -29,6 +72,20 @@
       "groupSlug": "gh-all-dependencies",
       "labels": ["dependencies", "github-actions"],
       "matchPackageNames": ["*"]
+    },
+    {
+      "description": "changesets/action v2 renames the inputs that changesets.yml passes and changes how it gets the token. PR checks do not run the release workflow, so they stay green. Update the workflow together with the major version.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["changesets/action"],
+      "groupName": "changesets action",
+      "groupSlug": "changesets-action",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Stay on Node.js 24, the version the apps' package.json engines set for Vercel, and on its types: newer types accept calls that Node.js 24 does not have. Raise this limit together with engines.",
+      "matchDepNames": ["node", "@types/node"],
+      "allowedVersions": "<25"
     },
     {
       "description": "Hold @reown/appkit at 1.7.20 until https://github.com/reown-com/appkit/issues/5481 is solved for us (see pnpm-workspace.yaml).",
