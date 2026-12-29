@@ -1,5 +1,12 @@
 # @idos-network/mm-operator
 
+## 0.2.6
+
+### Patch Changes
+
+- Updated dependencies [402ee7c]
+  - @idos-network/credentials@4.4.1
+
 ## 0.2.5
 
 ### Patch Changes

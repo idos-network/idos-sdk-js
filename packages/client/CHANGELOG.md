@@ -1,5 +1,14 @@
 # @idos-network/client
 
+## 5.0.6
+
+### Patch Changes
+
+- 4f28427: Login and logout with the iframe enclave no longer wait forever on an iframe that is gone or hung. `IframeEnclave.reconfigure` and `IframeEnclave.forgetParentOrigin` reject if the enclave does not answer within 10 seconds. Before, a hung login also blocked every later logout. A logout that times out can be retried. Requests that wait for the user, such as unlock and confirm, still have no timeout.
+- Updated dependencies [402ee7c]
+  - @idos-network/credentials@4.4.1
+  - @idos-network/enclave@3.1.1
+
 ## 5.0.5
 
 ### Patch Changes
