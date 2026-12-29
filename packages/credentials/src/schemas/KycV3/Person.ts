@@ -57,8 +57,8 @@ export class Person {
   @IsIn(Genders)
   gender?: Gender;
 
-  /* The person's nationality country code (ISO 3166-1 alpha-2). */
-  @RequiredWhen((person: Person) => !person.stateless && !person.secondNationality)
+  /* The person's nationality country code (ISO 3166-1 alpha-2), absent when the document leaves it unspecified (ICAO "XXX"). */
+  @IsOptional()
   @IsISO31661Alpha2()
   nationality?: string;
 
