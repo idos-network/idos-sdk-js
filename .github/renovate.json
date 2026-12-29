@@ -83,8 +83,8 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Stay on Node.js 24, the version the apps' package.json engines set for Vercel. Raise this limit together with engines.",
-      "matchDepNames": ["node"],
+      "description": "Stay on Node.js 24, the version the apps' package.json engines set for Vercel, and on its types: newer types accept calls that Node.js 24 does not have. Raise this limit together with engines.",
+      "matchDepNames": ["node", "@types/node"],
       "allowedVersions": "<25"
     },
     {
