@@ -1,5 +1,11 @@
 # @idos-network/credentials
 
+## 4.4.1
+
+### Patch Changes
+
+- 402ee7c: Require `es-toolkit` 1.53.1 or later, which fixes code injection in `es-toolkit/compat` `template` (GHSA-mc5p-3gj7-h877).
+
 ## 4.4.0
 
 ### Minor Changes

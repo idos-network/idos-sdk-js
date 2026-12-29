@@ -1,5 +1,15 @@
 # data-dashboard
 
+## 1.5.1
+
+### Patch Changes
+
+- Updated dependencies [402ee7c]
+- Updated dependencies [4f28427]
+  - @idos-network/credentials@4.4.1
+  - @idos-network/client@5.0.6
+  - @idos-network/issuer@5.0.6
+
 ## 1.5.0
 
 ### Minor Changes

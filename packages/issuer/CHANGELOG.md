@@ -1,5 +1,12 @@
 # @idos-network/issuer
 
+## 5.0.6
+
+### Patch Changes
+
+- Updated dependencies [402ee7c]
+  - @idos-network/credentials@4.4.1
+
 ## 5.0.5
 
 ## 5.0.4
