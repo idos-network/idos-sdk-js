@@ -7,8 +7,8 @@ settings:
 catalogs:
   build:
     '@types/node':
-      specifier: 25.9.12
-      version: 25.9.12
+      specifier: 24.19.5
+      version: 24.19.5
     tsdown:
       specifier: ^0.23.0
       version: 0.23.0
@@ -228,7 +228,7 @@ importers:
     devDependencies:
       '@changesets/cli':
         specifier: ^2.31.1
-        version: 2.31.1(@types/node@25.9.12)
+        version: 2.31.1(@types/node@24.19.5)
       '@size-limit/esbuild':
         specifier: ^11.2.0
         version: 11.2.0(size-limit@11.2.0)
@@ -255,7 +255,7 @@ importers:
         version: 2.10.8
       vite-plugin-node-polyfills:
         specifier: catalog:build
-        version: 0.28.0(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 0.28.0(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   apps/embedded-wallet:
     dependencies:
@@ -319,7 +319,7 @@ importers:
     devDependencies:
       '@tailwindcss/vite':
         specifier: ^4.3.3
-        version: 4.3.3(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.3.3(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@types/react':
         specifier: ^19.2.18
         version: 19.2.18
@@ -328,7 +328,7 @@ importers:
         version: 19.2.4(@types/react@19.2.18)
       '@vitejs/plugin-react':
         specifier: ^6.0.5
-        version: 6.0.5(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 6.0.5(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@vitest/coverage-v8':
         specifier: catalog:testing
         version: 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
@@ -340,16 +340,16 @@ importers:
         version: 5.9.3
       vite:
         specifier: catalog:build
-        version: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+        version: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
       vite-plugin-mkcert:
         specifier: ^1.17.12
-        version: 1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       vite-plugin-node-polyfills:
         specifier: catalog:build
-        version: 0.28.0(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 0.28.0(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   apps/facesign-enclave:
     dependencies:
@@ -407,13 +407,13 @@ importers:
     devDependencies:
       '@react-router/dev':
         specifier: catalog:react-router
-        version: 8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@tailwindcss/vite':
         specifier: ^4.3.3
-        version: 4.3.3(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.3.3(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@types/node':
         specifier: catalog:build
-        version: 25.9.12
+        version: 24.19.5
       '@types/react':
         specifier: catalog:react
         version: 19.2.18
@@ -422,7 +422,7 @@ importers:
         version: 19.2.4(@types/react@19.2.18)
       '@vercel/react-router':
         specifier: catalog:react-router
-        version: 1.3.2(@react-router/dev@8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)))(@react-router/node@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(typescript@5.9.3))(isbot@5.2.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 1.3.2(@react-router/dev@8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)))(@react-router/node@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(typescript@5.9.3))(isbot@5.2.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@vitest/coverage-v8':
         specifier: catalog:testing
         version: 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
@@ -440,13 +440,13 @@ importers:
         version: 5.9.3
       vite:
         specifier: catalog:build
-        version: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+        version: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
       vite-plugin-mkcert:
         specifier: ^1.17.12
-        version: 1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   apps/idos-data-dashboard:
     dependencies:
@@ -509,7 +509,7 @@ importers:
         version: 5.101.4(react@19.2.8)
       '@vercel/react-router':
         specifier: catalog:react-router
-        version: 1.3.2(@react-router/dev@8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)))(@react-router/node@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(typescript@5.9.3))(isbot@5.2.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 1.3.2(@react-router/dev@8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)))(@react-router/node@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(typescript@5.9.3))(isbot@5.2.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@wagmi/core':
         specifier: catalog:ethereum
         version: 3.6.10(@tanstack/query-core@5.101.4)(@types/react@19.2.18)(immer@10.2.0)(react@19.2.8)(typescript@5.9.3)(use-sync-external-store@1.6.0(react@19.2.8))(viem@2.58.8(bufferutil@4.1.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@4.6.7))
@@ -579,10 +579,10 @@ importers:
         version: 1.62.1
       '@react-router/dev':
         specifier: catalog:react-router
-        version: 8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@tailwindcss/vite':
         specifier: ^4.3.3
-        version: 4.3.3(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.3.3(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@tanstack/react-query-devtools':
         specifier: catalog:tanstack
         version: 5.101.4(@tanstack/react-query@5.101.4(react@19.2.8))(react@19.2.8)
@@ -591,7 +591,7 @@ importers:
         version: 14.3.1(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@types/node':
         specifier: catalog:build
-        version: 25.9.12
+        version: 24.19.5
       '@types/react':
         specifier: catalog:react
         version: 19.2.18
@@ -618,16 +618,16 @@ importers:
         version: 5.9.3
       vite:
         specifier: catalog:build
-        version: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+        version: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
       vite-plugin-mkcert:
         specifier: ^1.17.12
-        version: 1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       vite-plugin-node-polyfills:
         specifier: catalog:build
-        version: 0.28.0(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 0.28.0(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   apps/idos-enclave:
     dependencies:
@@ -670,13 +670,13 @@ importers:
         version: 1.62.1
       '@preact/preset-vite':
         specifier: ^2.10.6
-        version: 2.10.6(@babel/core@7.29.7(supports-color@10.2.2))(preact@10.29.8)(supports-color@10.2.2)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 2.10.6(@babel/core@7.29.7(supports-color@10.2.2))(preact@10.29.8)(supports-color@10.2.2)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@tailwindcss/forms':
         specifier: ^0.5.11
         version: 0.5.11(tailwindcss@4.3.3)
       '@tailwindcss/vite':
         specifier: ^4.3.3
-        version: 4.3.3(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.3.3(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@vitest/coverage-v8':
         specifier: catalog:testing
         version: 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
@@ -691,16 +691,16 @@ importers:
         version: 5.9.3
       vite:
         specifier: catalog:build
-        version: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+        version: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
       vite-plugin-mkcert:
         specifier: ^1.17.12
-        version: 1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       vite-plugin-node-polyfills:
         specifier: catalog:build
-        version: 0.28.0(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 0.28.0(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   packages/client:
     dependencies:
@@ -731,7 +731,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   packages/consumer:
     dependencies:
@@ -762,7 +762,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   packages/credentials:
     dependencies:
@@ -802,7 +802,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: catalog:build
-        version: 25.9.12
+        version: 24.19.5
       '@vitest/coverage-v8':
         specifier: catalog:testing
         version: 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
@@ -817,7 +817,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   packages/enclave:
     dependencies:
@@ -854,7 +854,7 @@ importers:
         version: 0.3.9
       '@types/node':
         specifier: catalog:build
-        version: 25.9.12
+        version: 24.19.5
       '@vitest/coverage-v8':
         specifier: catalog:testing
         version: 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
@@ -869,7 +869,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   packages/instrumentation:
     dependencies:
@@ -906,7 +906,7 @@ importers:
         version: 3.0.0(@opentelemetry/api@1.10.0)
       '@types/node':
         specifier: catalog:build
-        version: 25.9.12
+        version: 24.19.5
       '@vitest/coverage-v8':
         specifier: catalog:testing
         version: 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
@@ -918,7 +918,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   packages/issuer:
     dependencies:
@@ -946,7 +946,7 @@ importers:
         version: 0.23.0(tsx@4.23.1)(typescript@5.9.3)
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   packages/kwil-infra:
     dependencies:
@@ -992,7 +992,7 @@ importers:
         version: 3.8.0
       '@types/node':
         specifier: catalog:build
-        version: 25.9.12
+        version: 24.19.5
       '@vitest/coverage-v8':
         specifier: catalog:testing
         version: 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
@@ -1007,7 +1007,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       xumm:
         specifier: catalog:xrp
         version: 1.8.0(supports-color@10.2.2)
@@ -1026,7 +1026,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: catalog:build
-        version: 25.9.12
+        version: 24.19.5
       '@vitest/coverage-v8':
         specifier: catalog:testing
         version: 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
@@ -1053,7 +1053,7 @@ importers:
         version: 14.0.1
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   packages/mm-operator:
     dependencies:
@@ -1078,7 +1078,7 @@ importers:
         version: 0.23.0(tsx@4.23.1)(typescript@5.9.3)
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
   packages/utils:
     dependencies:
@@ -1130,7 +1130,7 @@ importers:
         version: 0.3.9
       '@types/node':
         specifier: catalog:build
-        version: 25.9.12
+        version: 24.19.5
       '@vitest/coverage-v8':
         specifier: catalog:testing
         version: 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.3.0))(vitest@4.1.12)
@@ -1145,7 +1145,7 @@ importers:
         version: 5.9.3
       vitest:
         specifier: catalog:testing
-        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.3.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+        version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.3.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
 
 packages:
 
@@ -3926,6 +3926,9 @@ packages:
 
   '@types/node@22.7.5':
     resolution: {integrity: sha512-jML7s2NAzMWc//QSJ1a3prpk78cOPchGvXJsC3C6R6PSMoooztvRVQEz89gmBTBY1SPMaqo5teB4uNHPdetShQ==}
+
+  '@types/node@24.19.5':
+    resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
 
   '@types/node@25.9.12':
     resolution: {integrity: sha512-49uWGmIcvfuuEnFIm83Pn7MGcDvdY8UQ3v3DF4O0ouWbElWTaT/HudacSntQwFrnLAgiMoKtXEVV5dFC+DZ2cQ==}
@@ -8516,7 +8519,7 @@ snapshots:
     dependencies:
       '@changesets/types': 6.1.0
 
-  '@changesets/cli@2.31.1(@types/node@25.9.12)':
+  '@changesets/cli@2.31.1(@types/node@24.19.5)':
     dependencies:
       '@changesets/apply-release-plan': 7.1.1
       '@changesets/assemble-release-plan': 6.0.10
@@ -8532,7 +8535,7 @@ snapshots:
       '@changesets/should-skip-package': 0.1.2
       '@changesets/types': 6.1.0
       '@changesets/write': 0.4.0
-      '@inquirer/external-editor': 1.0.3(@types/node@25.9.12)
+      '@inquirer/external-editor': 1.0.3(@types/node@24.19.5)
       '@manypkg/get-packages': 1.1.3
       ansi-colors: 4.1.3
       enquirer: 2.4.1
@@ -9010,40 +9013,40 @@ snapshots:
   '@inquirer/ansi@2.0.7':
     optional: true
 
-  '@inquirer/confirm@6.1.1(@types/node@25.9.12)':
+  '@inquirer/confirm@6.1.1(@types/node@24.19.5)':
     dependencies:
-      '@inquirer/core': 11.2.1(@types/node@25.9.12)
-      '@inquirer/type': 4.0.7(@types/node@25.9.12)
+      '@inquirer/core': 11.2.1(@types/node@24.19.5)
+      '@inquirer/type': 4.0.7(@types/node@24.19.5)
     optionalDependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
     optional: true
 
-  '@inquirer/core@11.2.1(@types/node@25.9.12)':
+  '@inquirer/core@11.2.1(@types/node@24.19.5)':
     dependencies:
       '@inquirer/ansi': 2.0.7
       '@inquirer/figures': 2.0.7
-      '@inquirer/type': 4.0.7(@types/node@25.9.12)
+      '@inquirer/type': 4.0.7(@types/node@24.19.5)
       cli-width: 4.1.0
       fast-wrap-ansi: 0.2.2
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
     optional: true
 
-  '@inquirer/external-editor@1.0.3(@types/node@25.9.12)':
+  '@inquirer/external-editor@1.0.3(@types/node@24.19.5)':
     dependencies:
       chardet: 2.2.0
       iconv-lite: 0.7.3
     optionalDependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
 
   '@inquirer/figures@2.0.7':
     optional: true
 
-  '@inquirer/type@4.0.7(@types/node@25.9.12)':
+  '@inquirer/type@4.0.7(@types/node@24.19.5)':
     optionalDependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
     optional: true
 
   '@ipld/dag-pb@4.2.0':
@@ -9855,19 +9858,19 @@ snapshots:
     dependencies:
       playwright: 1.62.1
 
-  '@preact/preset-vite@2.10.6(@babel/core@7.29.7(supports-color@10.2.2))(preact@10.29.8)(supports-color@10.2.2)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
+  '@preact/preset-vite@2.10.6(@babel/core@7.29.7(supports-color@10.2.2))(preact@10.29.8)(supports-color@10.2.2)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/plugin-transform-react-jsx': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
       '@babel/plugin-transform-react-jsx-development': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
-      '@prefresh/vite': 2.4.12(preact@10.29.8)(supports-color@10.2.2)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+      '@prefresh/vite': 2.4.12(preact@10.29.8)(supports-color@10.2.2)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@rollup/pluginutils': 5.4.0
       babel-plugin-transform-hook-names: 1.0.2(@babel/core@7.29.7(supports-color@10.2.2))
       debug: 4.4.3(supports-color@10.2.2)
       magic-string: 0.30.21
       picocolors: 1.1.1
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
-      vite-prerender-plugin: 0.5.13(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite-prerender-plugin: 0.5.13(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       zimmerframe: 1.1.4
     transitivePeerDependencies:
       - preact
@@ -9889,7 +9892,7 @@ snapshots:
 
   '@prefresh/utils@1.2.1': {}
 
-  '@prefresh/vite@2.4.12(preact@10.29.8)(supports-color@10.2.2)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
+  '@prefresh/vite@2.4.12(preact@10.29.8)(supports-color@10.2.2)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@prefresh/babel-plugin': 0.5.3
@@ -9897,7 +9900,7 @@ snapshots:
       '@prefresh/utils': 1.2.1
       '@rollup/pluginutils': 4.2.1
       preact: 10.29.8
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
     transitivePeerDependencies:
       - supports-color
 
@@ -10062,7 +10065,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.2.18
 
-  '@react-router/dev@8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
+  '@react-router/dev@8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/generator': 7.29.7
@@ -10089,7 +10092,7 @@ snapshots:
       signal-exit: 4.1.0
       tinyglobby: 0.2.17
       valibot: 1.4.2(typescript@5.9.3)
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
     optionalDependencies:
       '@react-router/serve': 8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)
       typescript: 5.9.3
@@ -11428,12 +11431,12 @@ snapshots:
       '@tailwindcss/oxide-win32-arm64-msvc': 4.3.3
       '@tailwindcss/oxide-win32-x64-msvc': 4.3.3
 
-  '@tailwindcss/vite@4.3.3(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
+  '@tailwindcss/vite@4.3.3(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
     dependencies:
       '@tailwindcss/node': 4.3.3
       '@tailwindcss/oxide': 4.3.3
       tailwindcss: 4.3.3
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
 
   '@tanstack/query-core@5.101.4': {}
 
@@ -11750,7 +11753,7 @@ snapshots:
 
   '@types/bn.js@5.2.0':
     dependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
 
   '@types/chai@5.2.3':
     dependencies:
@@ -11763,7 +11766,7 @@ snapshots:
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
 
   '@types/deep-eql@4.0.2': {}
 
@@ -11782,6 +11785,10 @@ snapshots:
   '@types/node@22.7.5':
     dependencies:
       undici-types: 6.19.8
+
+  '@types/node@24.19.5':
+    dependencies:
+      undici-types: 7.24.6
 
   '@types/node@25.9.12':
     dependencies:
@@ -11824,23 +11831,23 @@ snapshots:
 
   '@types/websocket@1.0.10':
     dependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
 
   '@types/ws@7.4.7':
     dependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
 
   '@types/ws@8.18.1':
     dependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
 
   '@upstash/redis@1.38.2':
     dependencies:
       uncrypto: 0.1.3
 
-  '@vercel/react-router@1.3.2(@react-router/dev@8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)))(@react-router/node@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(typescript@5.9.3))(isbot@5.2.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@vercel/react-router@1.3.2(@react-router/dev@8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)))(@react-router/node@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(typescript@5.9.3))(isbot@5.2.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@react-router/dev': 8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+      '@react-router/dev': 8.5.3(@react-router/serve@8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(supports-color@10.2.2)(typescript@5.9.3)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@react-router/node': 8.5.3(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(typescript@5.9.3)
       '@vercel/static-config': 3.4.1
       isbot: 5.2.1
@@ -11854,10 +11861,10 @@ snapshots:
       json-schema-to-ts: 1.6.4
       ts-morph: 12.0.0
 
-  '@vitejs/plugin-react@6.0.5(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
+  '@vitejs/plugin-react@6.0.5(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
     dependencies:
       '@rolldown/pluginutils': 1.0.1
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
 
   '@vitest/coverage-v8@4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.3.0))(vitest@4.1.12)':
     dependencies:
@@ -11871,7 +11878,7 @@ snapshots:
       obug: 2.1.4
       std-env: 4.2.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.3.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.3.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
     transitivePeerDependencies:
       - '@opentelemetry/api'
       - jsdom
@@ -11888,7 +11895,7 @@ snapshots:
       obug: 2.1.4
       std-env: 4.2.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
     transitivePeerDependencies:
       - '@opentelemetry/api'
       - jsdom
@@ -11905,7 +11912,7 @@ snapshots:
       obug: 2.1.4
       std-env: 4.2.0
       tinyrainbow: 3.1.0
-      vitest: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+      vitest: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
     transitivePeerDependencies:
       - '@opentelemetry/api'
       - jsdom
@@ -11919,14 +11926,14 @@ snapshots:
       chai: 6.2.2
       tinyrainbow: 3.1.0
 
-  '@vitest/mocker@4.1.12(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
+  '@vitest/mocker@4.1.12(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      msw: 2.15.0(@types/node@25.9.12)(typescript@5.9.3)
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      msw: 2.15.0(@types/node@24.19.5)(typescript@5.9.3)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -14785,9 +14792,9 @@ snapshots:
 
   ms@4.0.0-nightly.202508271359: {}
 
-  msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3):
+  msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3):
     dependencies:
-      '@inquirer/confirm': 6.1.1(@types/node@25.9.12)
+      '@inquirer/confirm': 6.1.1(@types/node@24.19.5)
       '@mswjs/interceptors': 0.41.9
       '@open-draft/deferred-promise': 3.0.0
       '@types/statuses': 2.0.6
@@ -16400,23 +16407,23 @@ snapshots:
       - utf-8-validate
       - zod
 
-  vite-plugin-mkcert@1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
+  vite-plugin-mkcert@1.17.12(supports-color@10.2.2)(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
       picocolors: 1.1.1
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
     transitivePeerDependencies:
       - supports-color
 
-  vite-plugin-node-polyfills@0.28.0(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
+  vite-plugin-node-polyfills@0.28.0(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
     dependencies:
       '@rollup/plugin-inject': 5.0.5
       node-stdlib-browser: 1.3.1
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
     transitivePeerDependencies:
       - rollup
 
-  vite-prerender-plugin@0.5.13(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
+  vite-prerender-plugin@0.5.13(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
     dependencies:
       kolorist: 1.8.0
       magic-string: 0.30.21
@@ -16424,9 +16431,9 @@ snapshots:
       simple-code-frame: 1.3.0
       source-map: 0.7.6
       stack-trace: 1.0.0
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
 
-  vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1):
+  vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -16434,7 +16441,7 @@ snapshots:
       rolldown: 1.3.4
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
       esbuild: 0.28.1
       fsevents: 2.3.3
       jiti: 2.7.0
@@ -16442,10 +16449,10 @@ snapshots:
       terser: 5.49.0
       tsx: 4.23.1
 
-  vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.3.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
+  vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.3.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+      '@vitest/mocker': 4.1.12(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -16462,20 +16469,20 @@ snapshots:
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
       '@vitest/coverage-v8': 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.3.0))(vitest@4.1.12)
       jsdom: 31.3.0(@noble/hashes@2.3.0)
     transitivePeerDependencies:
       - msw
 
-  vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
+  vitest@4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+      '@vitest/mocker': 4.1.12(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -16492,20 +16499,20 @@ snapshots:
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
       '@vitest/coverage-v8': 4.1.12(@opentelemetry/api@1.10.0)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
       jsdom: 31.3.0(@noble/hashes@2.4.0)
     transitivePeerDependencies:
       - msw
 
-  vitest@4.1.12(@opentelemetry/api@1.9.1)(@types/node@25.9.12)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
+  vitest@4.1.12(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(jsdom@31.3.0(@noble/hashes@2.4.0))(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(msw@2.15.0(@types/node@25.9.12)(typescript@5.9.3))(vite@8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
+      '@vitest/mocker': 4.1.12(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -16522,11 +16529,11 @@ snapshots:
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.1.0
-      vite: 8.4.1(@types/node@25.9.12)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
+      vite: 8.4.1(@types/node@24.19.5)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
-      '@types/node': 25.9.12
+      '@types/node': 24.19.5
       '@vitest/coverage-v8': 4.1.12(@opentelemetry/api@1.9.1)(jsdom@31.3.0(@noble/hashes@2.4.0))(vitest@4.1.12)
       jsdom: 31.3.0(@noble/hashes@2.4.0)
     transitivePeerDependencies:
